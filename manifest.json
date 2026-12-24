@@ -1,0 +1,25 @@
+{
+  "name": "Study Hub 2.0",
+  "short_name": "Study Hub",
+  "description": "Complete offline CAIE & Pakistan Cambridge-track study app (Nursery to A-Level) with 25+ practice questions per topic, digital books, past papers, voice lessons, quizzes, mock exams, lab formulas, crosswords, SM-2 notes, and printable mark schemes.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#0b0e14",
+  "theme_color": "#0b0e14",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

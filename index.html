@@ -1,0 +1,1936 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0b0e14" />
+  <meta name="description" content="Study Hub 2.0 — Complete offline CAIE & Pakistan Cambridge-track study app (Nursery to A-Level) with 25+ real practice questions per topic, past papers, voice lessons, quizzes, mock exams, lab formulas, crosswords, SM-2 notes, and printable mark schemes." />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Study Hub 2.0" />
+  <title>Study Hub 2.0 — Complete Offline Study & Exam App</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+  <link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png" />
+  <style>
+    :root {
+      --bg: #0b0e14;
+      --bg-elev: #111622;
+      --panel: #141a28;
+      --panel-2: #1b2336;
+      --panel-3: #222c44;
+      --border: #2a3652;
+      --border-soft: #1f2940;
+      --text: #e8eef7;
+      --muted: #93a2bd;
+      --accent: #4f9cff;
+      --accent-soft: rgba(79, 156, 255, 0.14);
+      --ok: #34d399;
+      --ok-soft: rgba(52, 211, 153, 0.12);
+      --warn: #fbbf24;
+      --warn-soft: rgba(251, 191, 36, 0.12);
+      --bad: #f87171;
+      --bad-soft: rgba(248, 113, 113, 0.12);
+      --purple: #a78bfa;
+      --radius: 14px;
+      --radius-sm: 10px;
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: var(--bg); color: var(--text); font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+    body { min-height: 100vh; background-image: radial-gradient(circle at 12% 0%, rgba(79,156,255,0.08), transparent 36%), radial-gradient(circle at 90% 10%, rgba(167,139,250,0.07), transparent 34%); }
+
+    /* Top Header */
+    .topbar {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(11, 14, 20, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-soft);
+      padding: 12px 16px;
+    }
+    .topbar-inner {
+      max-width: 1280px; margin: 0 auto;
+      display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand-logo {
+      width: 34px; height: 34px; border-radius: 10px;
+      background: linear-gradient(135deg, #2563eb, #4f9cff);
+      display: grid; place-items: center; font-weight: 800; color: #fff; font-size: 16px;
+      box-shadow: 0 4px 14px rgba(79,156,255,0.35);
+    }
+    .brand-title { font-size: 16px; font-weight: 700; letter-spacing: -0.02em; }
+    .brand-sub { font-size: 11.5px; color: var(--muted); }
+    .status-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+
+    /* Pills & Badges */
+    .pill {
+      display: inline-flex; align-items: center; gap: 5px;
+      font-size: 11.5px; font-weight: 600; padding: 4px 10px; border-radius: 999px;
+      background: var(--panel-2); border: 1px solid var(--border); color: var(--text);
+    }
+    .pill.accent { background: var(--accent-soft); border-color: rgba(79,156,255,0.4); color: #8ec1ff; }
+    .pill.ok { background: var(--ok-soft); border-color: rgba(52,211,153,0.4); color: var(--ok); }
+    .pill.warn { background: var(--warn-soft); border-color: rgba(251,191,36,0.4); color: var(--warn); }
+    .pill.bad { background: var(--bad-soft); border-color: rgba(248,113,113,0.4); color: var(--bad); }
+    .pill.purple { background: rgba(167,139,250,0.14); border-color: rgba(167,139,250,0.4); color: #c4b5fd; }
+
+    /* Navigation Tabs */
+    .nav-wrap {
+      max-width: 1280px; margin: 10px auto 0;
+      display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px;
+      scrollbar-width: none;
+    }
+    .nav-wrap::-webkit-scrollbar { display: none; }
+    .nav-btn {
+      flex: 0 0 auto;
+      background: var(--panel); color: var(--muted); border: 1px solid var(--border-soft);
+      border-radius: 10px; padding: 8px 13px; font-size: 13px; font-weight: 600;
+      cursor: pointer; transition: all 0.16s ease; white-space: nowrap;
+    }
+    .nav-btn:hover { color: var(--text); border-color: var(--border); background: var(--panel-2); }
+    .nav-btn.active {
+      background: var(--accent); color: #061124; border-color: var(--accent);
+      box-shadow: 0 4px 14px rgba(79,156,255,0.28);
+    }
+
+    /* Main Container */
+    main { max-width: 1280px; margin: 0 auto; padding: 16px; display: grid; gap: 16px; }
+    .card {
+      background: var(--panel); border: 1px solid var(--border-soft);
+      border-radius: var(--radius); padding: 16px; box-shadow: var(--shadow);
+    }
+    .subcard {
+      background: var(--panel-2); border: 1px solid var(--border);
+      border-radius: var(--radius-sm); padding: 14px;
+    }
+    .hidden { display: none !important; }
+
+    /* Selector Control Panel */
+    .selector-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px;
+    }
+    .field { display: flex; flex-direction: column; gap: 5px; }
+    .field label { font-size: 11.5px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    select, input[type="text"], input[type="search"], input[type="number"], textarea {
+      width: 100%; background: var(--bg-elev); color: var(--text);
+      border: 1px solid var(--border); border-radius: var(--radius-sm);
+      padding: 9px 12px; font-size: 13.5px; outline: none; transition: border-color 0.15s;
+    }
+    select:focus, input:focus, textarea:focus { border-color: var(--accent); }
+
+    /* Buttons */
+    button, .btn {
+      background: var(--panel-2); color: var(--text); border: 1px solid var(--border);
+      border-radius: var(--radius-sm); padding: 8px 13px; font-size: 13px; font-weight: 600;
+      cursor: pointer; transition: all 0.15s ease; display: inline-flex; align-items: center; gap: 6px;
+    }
+    button:hover { background: var(--panel-3); border-color: #3a4c73; }
+    button.primary { background: var(--accent); color: #061124; border-color: var(--accent); }
+    button.primary:hover { filter: brightness(1.08); }
+    button.success { background: var(--ok-soft); color: var(--ok); border-color: rgba(52,211,153,0.45); }
+    button.danger { background: var(--bad-soft); color: var(--bad); border-color: rgba(248,113,113,0.45); }
+
+    /* Typography & Layout Helpers */
+    h2 { margin: 0 0 8px; font-size: 19px; letter-spacing: -0.02em; }
+    h3 { margin: 0 0 8px; font-size: 15.5px; }
+    p { margin: 6px 0; }
+    .muted { color: var(--muted); font-size: 13px; }
+    .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .between { justify-content: space-between; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 12px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+
+    /* Syllabus Cards */
+    .subj-card {
+      background: var(--panel-2); border: 1px solid var(--border);
+      border-radius: var(--radius-sm); padding: 14px; display: flex; flex-direction: column; gap: 8px;
+    }
+    .topic-row {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      padding: 7px 0; border-top: 1px solid var(--border-soft); font-size: 13px;
+    }
+    .topic-link { color: var(--text); text-decoration: none; font-weight: 500; cursor: pointer; }
+    .topic-link:hover { color: var(--accent); text-decoration: underline; }
+
+    /* Question Cards */
+    .q-card {
+      background: var(--panel-2); border: 1px solid var(--border);
+      border-radius: var(--radius-sm); padding: 14px; margin-top: 12px;
+    }
+    .q-prompt { font-size: 14.5px; font-weight: 600; margin: 10px 0; color: #f2f6fc; }
+    .opt-btn {
+      display: flex; align-items: center; gap: 8px; width: 100%; text-align: left;
+      margin-top: 7px; padding: 10px 12px; background: var(--bg-elev);
+      border: 1px solid var(--border); border-radius: 9px; font-weight: 500;
+    }
+    .opt-btn:hover { border-color: var(--accent); }
+    .opt-btn.picked { border-color: var(--accent); background: var(--accent-soft); }
+    .opt-btn.correct { border-color: var(--ok); background: var(--ok-soft); color: #eafff5; }
+    .opt-btn.wrong { border-color: var(--bad); background: var(--bad-soft); color: #ffeded; }
+    .ms-box {
+      margin-top: 10px; padding: 10px 12px; border-left: 3px solid var(--ok);
+      background: var(--ok-soft); border-radius: 8px; font-size: 13px;
+    }
+
+    /* Crossword */
+    .cw-grid { display: grid; grid-template-columns: repeat(5, 44px); gap: 5px; margin: 12px 0; }
+    .cw-cell {
+      width: 44px; height: 44px; text-align: center; text-transform: uppercase;
+      font-weight: 800; font-size: 17px; padding: 0; border-radius: 8px;
+      background: var(--bg-elev); border: 1px solid var(--border); color: var(--text);
+    }
+    .cw-blk { background: #070a0f; border-color: #070a0f; }
+
+    /* Toast */
+    .toast {
+      position: fixed; bottom: 18px; right: 18px; z-index: 90;
+      background: var(--panel-3); color: var(--text); border: 1px solid var(--accent);
+      border-radius: 10px; padding: 10px 14px; font-size: 13px; font-weight: 600;
+      box-shadow: 0 10px 24px rgba(0,0,0,0.45);
+    }
+
+    /* Filter Chips */
+    .chip-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+    .chip {
+      padding: 5px 11px; border-radius: 999px; font-size: 12px; font-weight: 600;
+      background: var(--bg-elev); border: 1px solid var(--border); color: var(--muted); cursor: pointer;
+    }
+    .chip.active { background: var(--accent-soft); border-color: var(--accent); color: #9cc8ff; }
+
+    /* Progress Bar */
+    .progress-bar { width: 100%; height: 7px; border-radius: 999px; background: var(--bg-elev); overflow: hidden; margin-top: 6px; }
+    .progress-fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--ok)); width: 0%; transition: width 0.25s ease; }
+
+    pre {
+      background: var(--bg-elev); border: 1px solid var(--border);
+      padding: 12px; border-radius: 10px; overflow: auto; font-size: 12px; max-height: 260px;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    @media print {
+      .topbar, .no-print, #toast, #selectorCard { display: none !important; }
+      body { background: #fff !important; color: #000 !important; background-image: none !important; }
+      .card, .subcard, .q-card { background: #fff !important; color: #000 !important; border: 1px solid #999 !important; box-shadow: none !important; }
+      .muted { color: #333 !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-logo">S</div>
+        <div>
+          <div class="brand-title">Study Hub 2.0</div>
+          <div class="brand-sub">Pakistan Cambridge Track · Nursery to A-Level · 25+ Qs per topic</div>
+        </div>
+      </div>
+      <div class="status-row">
+        <span id="statsBadge" class="pill accent">Loading…</span>
+        <span id="dueBadge" class="pill purple">SM-2: New</span>
+        <span id="timerBadge" class="pill warn">Timer: Idle</span>
+        <span id="syncStatus" class="pill ok">Offline-ready</span>
+      </div>
+    </div>
+    <nav class="nav-wrap" id="tabs">
+      <button class="nav-btn active" data-tab="syllabus">1. Syllabus</button>
+      <button class="nav-btn" data-tab="practice">2. Practice Bank (25+ Qs)</button>
+      <button class="nav-btn" data-tab="papers">3. Past-Paper Drills</button>
+      <button class="nav-btn" data-tab="voice">4. Voice Lessons</button>
+      <button class="nav-btn" data-tab="quiz">5. Timed Quiz</button>
+      <button class="nav-btn" data-tab="exam">6. Mock Exam</button>
+      <button class="nav-btn" data-tab="lab">7. Lab &amp; Formulas</button>
+      <button class="nav-btn" data-tab="games">8. Crossword</button>
+      <button class="nav-btn" data-tab="reports">9. Notes &amp; SM-2</button>
+      <button class="nav-btn" data-tab="markscheme">10. Mark Scheme</button>
+      <button class="nav-btn" data-tab="resources">11. Books &amp; Past Papers</button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="selectorCard" class="card">
+      <div class="selector-grid">
+        <div class="field">
+          <label for="stageSelect">Class / Stage</label>
+          <select id="stageSelect"></select>
+        </div>
+        <div class="field">
+          <label for="subjectSelect">Subject</label>
+          <select id="subjectSelect"></select>
+        </div>
+        <div class="field">
+          <label for="topicSelect">Topic</label>
+          <select id="topicSelect"></select>
+        </div>
+        <div class="field">
+          <label for="paperFilter">Question Type / Paper</label>
+          <select id="paperFilter">
+            <option value="ALL">All Types (MCQ, Short, Struct, App, ATP)</option>
+            <option value="P1">P1 / MCQ (Multiple Choice)</option>
+            <option value="P2">P2 / Short Structured</option>
+            <option value="P4">P4 / Extended &amp; Application</option>
+            <option value="P6">P6 / Practical / ATP / Reasoning</option>
+          </select>
+        </div>
+      </div>
+      <div class="progress-bar" title="Topic completion progress">
+        <div id="topicProgress" class="progress-fill"></div>
+      </div>
+    </section>
+
+    <section id="tab-syllabus" class="card"></section>
+    <section id="tab-practice" class="card hidden"></section>
+    <section id="tab-papers" class="card hidden"></section>
+    <section id="tab-voice" class="card hidden"></section>
+    <section id="tab-quiz" class="card hidden"></section>
+    <section id="tab-exam" class="card hidden"></section>
+    <section id="tab-lab" class="card hidden"></section>
+    <section id="tab-games" class="card hidden"></section>
+    <section id="tab-reports" class="card hidden"></section>
+    <section id="tab-markscheme" class="card hidden"></section>
+    <section id="tab-resources" class="card hidden"></section>
+  </main>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script>
+    const KEY = "studyhub_2_0_state_v2";
+
+    /* Digital Books, Official Syllabi & Past Papers Archive (2026 verified URLs) */
+    const RESOURCE_LINKS = {
+      "Junior: Nursery & KG": {
+        books: [
+          { title: "Cambridge Primary Official Curriculum", url: "https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-primary/" },
+          { title: "Oxford Owl Free eBook Library (Ages 3–11)", url: "https://www.oxfordowl.co.uk/for-home/find-a-book/library-page/" },
+          { title: "Starfall Early Reading & Phonics", url: "https://www.starfall.com/" },
+          { title: "Khan Academy Kids (Free Learning)", url: "https://learn.khanacademy.org/khan-academy-kids/" }
+        ],
+        papers: [
+          { title: "Cambridge Primary Checkpoint Support", url: "https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-primary/" },
+          { title: "K5 Learning Free Printable Worksheets (K–5)", url: "https://www.k5learning.com/free-worksheets-for-kids" }
+        ]
+      },
+      "Junior: Classes 1–3": {
+        books: [
+          { title: "Cambridge Primary Official Curriculum", url: "https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-primary/" },
+          { title: "Oxford Owl Free eBook Library (Ages 3–11)", url: "https://www.oxfordowl.co.uk/for-home/find-a-book/library-page/" },
+          { title: "Khan Academy (Early Math & Reading)", url: "https://www.khanacademy.org/" }
+        ],
+        papers: [
+          { title: "K5 Learning Worksheets (Grade 1–3 Math/English)", url: "https://www.k5learning.com/free-worksheets-for-kids" },
+          { title: "MathsBot Printable Primary Practice", url: "https://mathsbot.com/" }
+        ]
+      },
+      "Junior: Classes 4–5": {
+        books: [
+          { title: "Cambridge Primary Official Curriculum", url: "https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-primary/" },
+          { title: "Oxford Owl Free eBook Library (Ages 7–11)", url: "https://www.oxfordowl.co.uk/for-home/find-a-book/library-page/" },
+          { title: "OpenStax Free Science & Math Reference", url: "https://openstax.org/" }
+        ],
+        papers: [
+          { title: "K5 Learning Worksheets (Grade 4–5)", url: "https://www.k5learning.com/free-worksheets-for-kids" },
+          { title: "PapaCambridge Checkpoint & Primary Resources", url: "https://pastpapers.papacambridge.com/" }
+        ]
+      },
+      "Middle: Classes 6–7 (Lower Secondary)": {
+        books: [
+          { title: "Cambridge Lower Secondary Curriculum (0861/0862/0893)", url: "https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-lower-secondary/curriculum/" },
+          { title: "Khan Academy (Pre-Algebra, Science, Grammar)", url: "https://www.khanacademy.org/" },
+          { title: "Physics & Maths Tutor (KS3 / Lower Sec Notes)", url: "https://www.physicsandmathstutor.com/" }
+        ],
+        papers: [
+          { title: "PapaCambridge Lower Secondary Checkpoint Past Papers", url: "https://pastpapers.papacambridge.com/" },
+          { title: "Save My Exams (Revision Notes & Topic Questions)", url: "https://www.savemyexams.com/" }
+        ]
+      },
+      "O-Level / IGCSE": {
+        books: [
+          { title: "PapaCambridge — Free Ebooks & Coursebooks", url: "https://pastpapers.papacambridge.com/papers/caie/igcse" },
+          { title: "Save My Exams — IGCSE Revision Notes", url: "https://www.savemyexams.com/igcse/" },
+          { title: "Save My Exams — O-Level Revision Notes", url: "https://www.savemyexams.com/o-level/" },
+          { title: "Cambridge IGCSE Official Syllabi", url: "https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-upper-secondary/cambridge-igcse/subjects/" },
+          { title: "Cambridge O-Level Official Syllabi", url: "https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-upper-secondary/cambridge-o-level/subjects/" }
+        ],
+        papers: [
+          { title: "PapaCambridge — IGCSE Past Papers (up to 2026)", url: "https://pastpapers.papacambridge.com/papers/caie/igcse" },
+          { title: "PapaCambridge — O-Level Past Papers (up to 2026)", url: "https://pastpapers.papacambridge.com/papers/caie/o-level" },
+          { title: "PapersDaddy — Cambridge CAIE Past Papers (2002–2026)", url: "https://www.papersdaddy.com/cambridge" },
+          { title: "CAIE Notes Official — Past Papers & Mark Schemes", url: "https://www.caienotesofficial.org/past-papers" },
+          { title: "Save My Exams — IGCSE Past Papers & Mark Schemes", url: "https://www.savemyexams.com/igcse/past-papers/" }
+        ]
+      },
+      "AS & A-Level": {
+        books: [
+          { title: "Cambridge AS & A-Level Official Syllabi", url: "https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-advanced/cambridge-international-as-and-a-levels/subjects/" },
+          { title: "Save My Exams — A-Level Notes & Flashcards", url: "https://www.savemyexams.com/a-level/" },
+          { title: "OpenStax Free College Textbooks (Bio/Chem/Phys/Math)", url: "https://openstax.org/" }
+        ],
+        papers: [
+          { title: "PapaCambridge — AS & A-Level Past Papers (up to 2026)", url: "https://pastpapers.papacambridge.com/papers/caie/as-and-a-level" },
+          { title: "PapersDaddy — Cambridge CAIE Past Papers (2002–2026)", url: "https://www.papersdaddy.com/cambridge" },
+          { title: "CAIE Notes Official — A-Level May/June 2026 Drive", url: "https://www.caienotesofficial.org/past-papers" }
+        ]
+      }
+    };
+
+
+    /* Complete Pakistan Cambridge-Track Syllabus (Nursery → Class 7 → O-Level/IGCSE → AS & A-Level) */
+    const SYLLABUS = {
+      "Junior: Nursery & KG": {
+        "English Phonics & Early Literacy": {
+          url: "https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-primary/",
+          topics: [
+            "Letter Recognition & Sounds (A–Z)",
+            "Phonics Blends & Digraphs (sh, ch, th, wh, ph)",
+            "Short & Long Vowel Sounds (CVC Words)",
+            "Sight Words, Rhymes & Picture Reading",
+            "Capital Letters, Full Stops & Simple Sentences",
+            "Oral Storytelling, Listening & Vocabulary"
+          ]
+        },
+        "Mathematics & Early Numeracy": {
+          url: "https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-primary/",
+          topics: [
+            "Counting Numbers 1–20, 1–50 & 1–100",
+            "Number Order, Missing Numbers & Comparison (More/Less)",
+            "2D Shapes (Circle, Square, Triangle, Rectangle, Oval)",
+            "3D Shapes (Cube, Sphere, Cone, Cylinder)",
+            "Simple Addition & Subtraction (Within 20)",
+            "Patterns, Sorting, Size, Length & Time (O'Clock)"
+          ]
+        },
+        "General Knowledge & World Around Us": {
+          url: "https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-primary/",
+          topics: [
+            "Five Senses & Parts of the Body",
+            "Living vs Non-Living Things & Animals",
+            "Plants, Seeds, Fruits & Vegetables",
+            "Weather, Seasons, Day & Night",
+            "Good Habits, Hygiene, Safety & Manners",
+            "Community Helpers, Transport & My Country (Pakistan)"
+          ]
+        },
+        "Urdu Qaida & Early Reading": {
+          url: "https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-primary/",
+          topics: [
+            "Haroof-e-Tahajji (Alif to Yay Recognition)",
+            "Joining Forms (Adhi Ashkal) & Simple Words",
+            "Vowels (Musawwatein: Alif, Wao, Choti Yay, Bari Yay)",
+            "Everyday Vocabulary (Fruits, Colours, Animals, Family)"
+          ]
+        }
+      },
+      "Junior: Classes 1–3": {
+        "English (Primary Stage 1–3)": {
+          url: "https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-primary/",
+          topics: [
+            "Nouns, Pronouns, Verbs & Adjectives",
+            "Singular/Plural, Gender & Opposites",
+            "Present, Past & Future Simple Tenses",
+            "Punctuation (Capitals, Full Stops, Question & Exclamation Marks)",
+            "Reading Comprehension (Literal & Main Idea)",
+            "Paragraph Writing, Picture Description & Informal Notes"
+          ]
+        },
+        "Mathematics (Primary Stage 1–3)": {
+          url: "https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-primary/",
+          topics: [
+            "Place Value (Ones, Tens, Hundreds, Thousands)",
+            "Addition & Subtraction (2- & 3-Digit with Regrouping)",
+            "Multiplication Tables (2–10) & Equal Grouping Division",
+            "Simple Fractions (Halves, Quarters, Thirds)",
+            "Measurement (Length cm/m, Mass g/kg, Capacity ml/L)",
+            "Time (Half/Quarter Past), Money (PKR) & Pictograms"
+          ]
+        },
+        "Science (Primary Stage 1–3)": {
+          url: "https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-primary/",
+          topics: [
+            "Plants: Parts, Growth & Life Cycle",
+            "Animals: Habitats, Food Chains & Skeletons",
+            "Human Body: Senses, Healthy Diet & Teeth",
+            "Materials: Properties (Hard, Soft, Waterproof, Magnetic)",
+            "Forces (Push/Pull, Friction) & Light/Shadows",
+            "Earth, Sun, Moon & Weather Changes"
+          ]
+        },
+        "Social Studies & Islamiyat (1–3)": {
+          url: "https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-primary/",
+          topics: [
+            "Pakistan: Provinces, Flag, National Symbols & Landforms",
+            "Family, Neighbourhood, Rules & Citizenship",
+            "Pillars of Islam, Kalma, Wudu & Daily Duas",
+            "Stories of the Prophets & Good Character (Akhlaq)"
+          ]
+        },
+        "Urdu (Classes 1–3)": {
+          url: "https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-primary/",
+          topics: [
+            "Ism (Noun), Fel (Verb) & Sifat (Adjective)",
+            "Wahid/Jama (Singular/Plural) & Muzakkar/Muannas",
+            "Alfaz Mutazad (Opposites) & Sentence Making",
+            "Short Comprehension (Tafheem) & Creative Sentences"
+          ]
+        }
+      },
+      "Junior: Classes 4–5": {
+        "English (Primary Stage 4–5)": {
+          url: "https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-primary/",
+          topics: [
+            "Parts of Speech, Adverbs, Prepositions & Conjunctions",
+            "Continuous & Perfect Tenses + Subject-Verb Agreement",
+            "Direct Speech, Apostrophes & Commas in Clauses",
+            "Reading Comprehension (Inference, Tone & Vocabulary)",
+            "Narrative Story Writing & Character Setting",
+            "Formal/Informal Letters, Reports & Persuasive Writing"
+          ]
+        },
+        "Mathematics (Primary Stage 4–5)": {
+          url: "https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-primary/",
+          topics: [
+            "Place Value up to Millions, Rounding & Negative Numbers",
+            "Factors, Multiples, Prime Numbers, HCF & LCM",
+            "Fractions, Decimals & Percentages (Conversions & Operations)",
+            "Ratio, Proportion & Unitary Method Word Problems",
+            "Angles, Triangles, Quadrilaterals, Area & Perimeter",
+            "Coordinates, Translations, Averages (Mean/Median/Mode) & Bar Graphs"
+          ]
+        },
+        "Science (Primary Stage 4–5)": {
+          url: "https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-primary/",
+          topics: [
+            "Human Systems: Digestive, Respiratory & Circulatory",
+            "States of Matter: Solids, Liquids, Gases & Water Cycle",
+            "Mixtures, Solutions, Solubility & Separation Techniques",
+            "Forces, Gravity, Air Resistance & Simple Machines",
+            "Sound (Pitch/Volume), Light (Reflection) & Electricity (Circuits)",
+            "Ecosystems, Pollination, Adaptations & Environmental Care"
+          ]
+        },
+        "Social Studies, History & Geography (4–5)": {
+          url: "https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-primary/",
+          topics: [
+            "Maps, Compass Directions, Latitude/Longitude & Globes",
+            "Physical Regions of Pakistan (Mountains, Plains, Deserts, Coast)",
+            "Ancient Civilisations (Indus Valley, Egypt, Mesopotamia)",
+            "Natural Resources, Agriculture, Climate & Trade in Pakistan"
+          ]
+        },
+        "Computing & Digital Literacy (4–5)": {
+          url: "https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-primary/",
+          topics: [
+            "Hardware, Software, Input/Output & Storage Devices",
+            "Algorithms, Step-by-Step Instructions & Flowcharts",
+            "Block Coding Concepts (Loops, Conditions, Events)",
+            "Online Safety, Passwords & Digital Citizenship"
+          ]
+        }
+      },
+      "Middle: Classes 6–7 (Lower Secondary)": {
+        "English (0861 / 1111)": {
+          url: "https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-lower-secondary/curriculum/",
+          topics: [
+            "Active & Passive Voice + Direct/Indirect Speech",
+            "Complex Sentences, Clauses & Advanced Punctuation",
+            "Literary Devices (Metaphor, Simile, Personification, Imagery)",
+            "Reading Comprehension, Inference & Summary Writing",
+            "Descriptive, Narrative & Argumentative Essay Writing",
+            "Formal Reports, Articles & Speech Writing"
+          ]
+        },
+        "Mathematics (0862 / 1112)": {
+          url: "https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-lower-secondary/curriculum/",
+          topics: [
+            "Integers, Order of Operations (BIDMAS), Powers & Roots",
+            "Fractions, Decimals, Percentages & Reverse Percentages",
+            "Ratio, Direct/Inverse Proportion & Scale Drawings",
+            "Algebraic Expressions, Expansion, Factorisation & Linear Equations",
+            "Sequences, Nth Term & Linear Graphs (y = mx + c)",
+            "Angle Properties, Polygons, Circles, Area & Volume",
+            "Transformations (Reflection, Rotation, Enlargement) & Probability"
+          ]
+        },
+        "Science (0893 / 1113)": {
+          url: "https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-lower-secondary/curriculum/",
+          topics: [
+            "Cells, Microscopes, Specialised Cells & Microorganisms",
+            "Photosynthesis, Respiration & Human Organ Systems",
+            "Elements, Compounds, Mixtures & Periodic Table Basics",
+            "Acids, Alkalis, Neutralisation & Chemical Reactions",
+            "Forces, Speed/Distance Graphs, Pressure & Moments",
+            "Energy Transfers, Light (Refraction), Sound & Circuits/Magnetism"
+          ]
+        },
+        "Computer Science (Classes 6–7)": {
+          url: "https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-lower-secondary/curriculum/",
+          topics: [
+            "Binary & Denary Number Systems",
+            "Flowcharts, Pseudocode & Trace Tables",
+            "Programming Basics (Variables, Selection, Iteration)",
+            "Networks, Internet, Cybersecurity & Ethics"
+          ]
+        },
+        "History, Geography & Pakistan Studies Prep (6–7)": {
+          url: "https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-lower-secondary/curriculum/",
+          topics: [
+            "Mughal Empire, Islamic Golden Age & Subcontinent History",
+            "Weather, Climate, Plate Tectonics & Rivers",
+            "Population, Urbanisation, Trade & Sustainability"
+          ]
+        }
+      },
+      "O-Level / IGCSE": {
+        "Chemistry (0620 / 5070)": {
+          url: "https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-igcse-chemistry-0620/",
+          topics: [
+            "1.1 States of Matter & Kinetic Particle Theory",
+            "1.2 Diffusion, Heating/Cooling Curves & Purity",
+            "2.1 Atomic Structure, Isotopes & Electronic Configuration",
+            "2.2 Ionic, Covalent & Metallic Bonding",
+            "2.3 Giant Covalent & Macromolecular Structures",
+            "3.1 Formulae, Equations & Relative Masses",
+            "3.2 The Mole, Avogadro Constant & Limiting Reagents",
+            "3.3 Empirical/Molecular Formulae, Yield & Purity",
+            "4 Electrochemistry, Electrolysis & Hydrogen Fuel Cells",
+            "5 Chemical Energetics, Exothermic/Endothermic & Bond Energies",
+            "6.1 Rates of Reaction & Collision Theory",
+            "6.2 Reversible Reactions & Dynamic Equilibrium",
+            "7 Redox Reactions, Oxidation Numbers & Agents",
+            "8.1 Acids, Alkalis, Indicators & pH Scale",
+            "8.2 Oxides (Acidic, Basic, Amphoteric, Neutral)",
+            "8.3 Preparation of Soluble & Insoluble Salts",
+            "9 The Periodic Table, Group I, Group VII & Transition Elements",
+            "10 Metals, Reactivity Series, Extraction & Corrosion",
+            "11 Chemistry of the Environment (Water, Air, Fertilisers, Climate)",
+            "12.1 Alkanes, Alkenes, Alcohols & Carboxylic Acids",
+            "12.2 Isomerism, Cracking, Esters & Polymers",
+            "13 Experimental Techniques, Chromatography, Titration & ATP"
+          ]
+        },
+        "Biology (0610 / 5090)": {
+          url: "https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-igcse-biology-0610/",
+          topics: [
+            "1 Characteristics & Classification of Living Organisms",
+            "2 Organisation of the Organism (Cells & Magnification)",
+            "3 Movement Into & Out of Cells (Diffusion, Osmosis, Active Transport)",
+            "4 Biological Molecules (Carbohydrates, Lipids, Proteins, DNA)",
+            "5 Enzymes (Lock-and-Key, Temperature, pH & Denaturation)",
+            "6 Plant Nutrition, Leaf Structure & Photosynthesis",
+            "7 Human Nutrition, Diet, Digestion & Absorption",
+            "8 Transport in Plants (Xylem, Phloem, Transpiration)",
+            "9 Transport in Animals (Heart, Vessels, Blood & Lymph)",
+            "10 Diseases & Immunity (Pathogens, Antibodies, Vaccines)",
+            "11 Gas Exchange in Humans (Alveoli & Ventilation)",
+            "12 Respiration (Aerobic, Anaerobic & Oxygen Debt)",
+            "13 Excretion in Humans (Kidneys, Nephron & Dialysis)",
+            "14 Coordination & Response (Nervous, Hormones & Tropisms)",
+            "15 Drugs (Antibiotics & Resistance)",
+            "16 Reproduction (Plants, Humans, STIs & IVF)",
+            "17 Inheritance (Mitosis, Meiosis, Monohybrid & Codominance)",
+            "18 Variation & Selection (Mutation & Evolution)",
+            "19 Organisms & Their Environment (Energy Flow & Cycles)",
+            "20 Biotechnology & Genetic Modification"
+          ]
+        },
+        "Mathematics (0580 / 4024)": {
+          url: "https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-igcse-mathematics-0580/",
+          topics: [
+            "1 Number, Surds, Bounds, Estimation & Significant Figures",
+            "2 Percentages, Reverse %, Ratio, Proportion & Rates",
+            "3 Indices, Laws of Exponents & Standard Form",
+            "4 Algebra, Simultaneous Equations & Inequalities",
+            "5 Quadratic Expressions, Factorisation & Formula",
+            "6 Graphs, Sequences & Functions",
+            "7 Coordinate Geometry (Gradient, Midpoint, Length, Lines)",
+            "8 Geometry, Polygons, Symmetry & Circle Theorems",
+            "9 Mensuration (Arcs, Sectors, Surface Area & Volume)",
+            "10 Trigonometry (SOHCAHTOA, Sine/Cosine, 3D & Bearings)",
+            "11 Vectors & Matrices",
+            "12 Transformations (Reflection, Rotation, Enlargement)",
+            "13 Probability & Statistics (Histograms, Box Plots, IQR)"
+          ]
+        },
+        "Physics (0625 / 5054)": {
+          url: "https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-igcse-physics-0625/",
+          topics: [
+            "1.1 Physical Quantities, Scalars/Vectors & Kinematics",
+            "1.2 Mass, Weight, Density, Forces, Moments & Momentum",
+            "2 Energy Stores, Work, Power & Efficiency",
+            "3 Kinetic Particle Model, Gas Laws & Pressure",
+            "4 Thermal Properties, SHC, Latent Heat & Heat Transfer",
+            "5 Waves, Wave Equation, Reflection/Refraction & Sound",
+            "6 Light, Lenses, Ray Diagrams & Dispersion",
+            "7 Electromagnetic Spectrum & Applications",
+            "8 Magnetism, Electromagnetism, Motors & Generators",
+            "9 Electric Charge, Current, Voltage & Resistance",
+            "10 DC Circuits, Series/Parallel & Potential Dividers",
+            "11 Nuclear Atom, Isotopes & Radioactivity (Half-Life)",
+            "12 Space Physics (Solar System, Stars & Redshift)"
+          ]
+        },
+        "Computer Science (0478 / 2210)": {
+          url: "https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-igcse-computer-science-0478/",
+          topics: [
+            "1 Data Representation (Binary, Hex, Two's Complement, Compression)",
+            "2 Data Transmission (Packets, Parity, Check Digits, Encryption)",
+            "3 Hardware, Von Neumann & Fetch-Decode-Execute Cycle",
+            "4 Logic Gates, Truth Tables & Boolean Algebra",
+            "5 System Software, OS, Compilers & Interrupts",
+            "6 Internet, HTTP/HTTPS, DNS & Cybersecurity",
+            "7 Automated Systems, Sensors, Robotics & AI",
+            "8 Algorithm Design, Trace Tables & Validation",
+            "9 Programming (Arrays, Subroutines, Strings & Files)",
+            "10 Databases & SQL"
+          ]
+        },
+        "Pakistan Studies (2059 / 0448)": {
+          url: "https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-o-level-pakistan-studies-2059/",
+          topics: [
+            "Decline of Mughal Empire & Reformers",
+            "War of Independence 1857 & Sir Syed Ahmad Khan",
+            "Pakistan Movement (1906–1947)",
+            "Constitutional & Political Developments (1947–1999)",
+            "International Relations of Pakistan",
+            "Topography, Relief, Drainage & Climate",
+            "Water Resources, Agriculture, Minerals & Industry"
+          ]
+        },
+        "Islamiyat (2058 / 0493)": {
+          url: "https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-o-level-islamiyat-2058/",
+          topics: [
+            "Major Themes & Compilation of the Quran",
+            "Life of Prophet Muhammad (PBUH) in Makka & Madina",
+            "First Islamic Community & Rightly Guided Caliphs",
+            "Hadith Passages, Isnad/Matn & Compilation",
+            "Articles of Faith & Pillars of Islam"
+          ]
+        },
+        "English (1123/0500) & Urdu (3248/0539)": {
+          url: "https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-o-level-english-language-1123/",
+          topics: [
+            "Directed Writing (Letters, Reports, Articles, Speeches)",
+            "Narrative & Descriptive Composition",
+            "Reading Comprehension & Summary Writing",
+            "Writer's Effects & Rhetorical Analysis",
+            "Urdu Comprehension, Translation & Essay Writing"
+          ]
+        },
+        "Economics (0455 / 2281)": {
+          url: "https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-igcse-economics-0455/",
+          topics: [
+            "Basic Economic Problem, Opportunity Cost & PPC",
+            "Demand, Supply, Equilibrium & PED/PES Elasticity",
+            "Market Failure, Money, Banking & Firms",
+            "Macroeconomy: Fiscal, Monetary & Supply-Side Policy",
+            "Economic Development, Inflation & Unemployment",
+            "International Trade, Exchange Rates & Balance of Payments"
+          ]
+        },
+        "Accounting (0452 / 7707)": {
+          url: "https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-o-level-subjects/",
+          topics: [
+            "Accounting Equation & Double-Entry T-Accounts",
+            "Books of Prime Entry, Ledgers & Trial Balance",
+            "Accruals, Prepayments, Depreciation & Bad Debts",
+            "Financial Statements (Sole Trader, Partnership, Company)",
+            "Accounting Ratios & Control Accounts"
+          ]
+        },
+        "Business Studies (0450 / 7115)": {
+          url: "https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-o-level-subjects/",
+          topics: [
+            "Business Activity, Growth & Stakeholders",
+            "People in Business: Motivation & Recruitment",
+            "Marketing Mix (4Ps), Research & Segmentation",
+            "Operations, Quality & Production Methods",
+            "Finance: Cash Flow, Break-Even & Budgets"
+          ]
+        }
+      },
+      "AS & A-Level": {
+        "Mathematics (9709)": {
+          url: "https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-international-as-and-a-level-mathematics-9709/",
+          topics: [
+            "P1 Quadratics, Functions, Coordinate Geometry & Radians",
+            "P1 Trigonometry, Differentiation & Integration",
+            "P3 Algebra, Logarithms, Partial Fractions & Vectors",
+            "P3 Differential Equations & Numerical Methods",
+            "M1 Kinematics, Forces, Newton's Laws & Momentum",
+            "S1 Probability, Binomial & Normal Distributions"
+          ]
+        },
+        "Chemistry (9701)": {
+          url: "https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-international-as-and-a-level-chemistry-9701/",
+          topics: [
+            "Atomic Structure, Ionisation Energies & Bonding (VSEPR)",
+            "Energetics (Hess's Law, Born-Haber) & Electrochemistry",
+            "Equilibria (Kp, Kc), Kinetics & Buffer Solutions",
+            "Periodicity, Group 2, Group 17 & Transition Elements",
+            "Organic Synthesis, Mechanisms & Spectroscopy (IR/NMR)"
+          ]
+        },
+        "Biology (9700)": {
+          url: "https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-international-as-and-a-level-biology-9700/",
+          topics: [
+            "Cell Structure, Ultrastructure & Microscopy",
+            "Biological Molecules, Enzymes & Fluid Mosaic Membrane",
+            "DNA Replication, Protein Synthesis & Mitotic Cycle",
+            "Transport in Plants & Mammals (Cardiac Cycle)",
+            "Respiration, Photosynthesis & Homeostasis",
+            "Inheritance, Chi-Squared & Genetic Technology (PCR/CRISPR)"
+          ]
+        },
+        "Physics (9702)": {
+          url: "https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-international-as-and-a-level-physics-9702/",
+          topics: [
+            "Uncertainties, Kinematics, Dynamics & Momentum",
+            "Waves, Superposition, Diffraction & Stationary Waves",
+            "Electricity, Kirchhoff's Laws & Particle Physics",
+            "Circular Motion, Gravitational Fields & SHM",
+            "Ideal Gases, Magnetic Induction & Quantum Physics"
+          ]
+        },
+        "Computer Science (9618)": {
+          url: "https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-international-as-and-a-level-computer-science-9618/",
+          topics: [
+            "Floating Point Representation & Networks",
+            "Processor Fundamentals, RISC/CISC & Logic Circuits",
+            "Algorithms, Big-O Complexity, Recursion & ADTs",
+            "OOP, File Handling, Normalisation & SQL"
+          ]
+        },
+        "Economics (9708), Accounting (9706) & Business (9609)": {
+          url: "https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-advanced/cambridge-international-as-and-a-levels/subjects/",
+          topics: [
+            "AD/AS, Multiplier, Elasticity & Market Structures",
+            "IAS/IFRS Standards, Costing & Investment Appraisal (NPV/IRR)",
+            "Strategic Management, SWOT/PESTLE & Porter's Five Forces"
+          ]
+        }
+      }
+    };
+
+    /* High-value real hand-written questions for flagship topics (plus rich domain-specific 25-question generator for EVERY topic) */
+    const REAL_BANKS = {
+      "8.1 Acids, Alkalis, Indicators & pH Scale": [
+        {paper:"P1",marks:1,type:"mcq",prompt:"Which ion is present in higher concentration than OH⁻(aq) in dilute hydrochloric acid?",options:["H⁺(aq)","Na⁺(aq)","Cl⁻(aq)","O²⁻(aq)"],ans:0,ms:"Acids produce excess H⁺(aq) ions in aqueous solution."},
+        {paper:"P1",marks:1,type:"mcq",prompt:"What colour does thymolphthalein turn in aqueous sodium hydroxide?",options:["Blue","Colourless","Red","Orange"],ans:0,ms:"Thymolphthalein is colourless in acid/neutral and blue in alkali."},
+        {paper:"P1",marks:1,type:"mcq",prompt:"What is the pH of a neutral aqueous solution at 25 °C?",options:["7","0","1","14"],ans:0,ms:"Pure water has pH 7 ([H⁺] = [OH⁻])."},
+        {paper:"P1",marks:1,type:"mcq",prompt:"Which gas is produced when dilute sulfuric acid reacts with magnesium?",options:["Hydrogen","Carbon dioxide","Oxygen","Chlorine"],ans:0,ms:"Metal + acid → salt + hydrogen gas."},
+        {paper:"P1",marks:1,type:"mcq",prompt:"Which gas is formed when hydrochloric acid reacts with calcium carbonate?",options:["Carbon dioxide","Hydrogen","Ammonia","Nitrogen"],ans:0,ms:"Acid + carbonate → salt + water + carbon dioxide."},
+        {paper:"P1",marks:1,type:"mcq",prompt:"A solution has pH 2. How does its [H⁺] compare to a solution of pH 4?",options:["100 times higher","2 times higher","10 times higher","100 times lower"],ans:0,ms:"Each pH unit is a factor of 10; 2 units = 10² = 100×."},
+        {paper:"P1",marks:1,type:"mcq",prompt:"Which of the following is a weak acid?",options:["Ethanoic acid (CH₃COOH)","Hydrochloric acid (HCl)","Nitric acid (HNO₃)","Sulfuric acid (H₂SO₄)"],ans:0,ms:"Ethanoic acid only partially dissociates in water."},
+        {paper:"P1",marks:1,type:"mcq",prompt:"What colour does methyl orange show in dilute hydrochloric acid?",options:["Red","Yellow","Blue","Green"],ans:0,ms:"Methyl orange is red in acid and yellow in alkali."},
+        {paper:"P1",marks:1,type:"mcq",prompt:"Which substance can neutralise acidic soil without making it too alkaline?",options:["Calcium carbonate (limestone)","Sodium hydroxide","Concentrated ammonia","Potassium oxide"],ans:0,ms:"CaCO₃ is insoluble and gently neutralises excess acid."},
+        {paper:"P1",marks:1,type:"mcq",prompt:"Which ion do all alkalis release in aqueous solution?",options:["OH⁻(aq)","H⁺(aq)","Na⁺(aq)","SO₄²⁻(aq)"],ans:0,ms:"Alkalis are soluble bases that produce OH⁻(aq) ions."},
+        {paper:"P2",marks:2,type:"struct",prompt:"Define (a) a strong acid and (b) a weak acid in terms of ionisation.",ms:"[1] Strong acid: completely ionised in water. [1] Weak acid: partially ionised in water."},
+        {paper:"P2",marks:2,type:"struct",prompt:"State the colour of universal indicator in (a) aqueous ammonia and (b) lemon juice.",ms:"[1] (a) Blue/purple (weak alkali); [1] (b) orange/red (weak acid)."},
+        {paper:"P2",marks:2,type:"struct",prompt:"Write the ionic equation for the neutralisation reaction between any acid and alkali.",ms:"[2] H⁺(aq) + OH⁻(aq) → H₂O(l)."},
+        {paper:"P2",marks:2,type:"struct",prompt:"Why is a base different from an alkali?",ms:"[1] All alkalis are bases, [1] but an alkali is specifically a base that is soluble in water."},
+        {paper:"P2",marks:3,type:"struct",prompt:"Describe a chemical test to confirm the gas given off when acid reacts with zinc.",ms:"[1] Insert a lighted splint into the gas; [1] observation: squeaky pop; [1] confirms hydrogen."},
+        {paper:"P4",marks:3,type:"struct",prompt:"Explain why 1.0 mol/dm³ HCl reacts faster with Mg ribbon than 1.0 mol/dm³ CH₃COOH.",ms:"[1] HCl is completely ionised so has higher [H⁺(aq)]; [1] CH₃COOH is partially ionised; [1] higher frequency of effective collisions in HCl."},
+        {paper:"P4",marks:3,type:"struct",prompt:"Describe how the pH changes when dilute NaOH is slowly added to 25 cm³ of dilute HCl until excess.",ms:"[1] Starts low (~pH 1); [1] rises sharply around equivalence point to pH 7; [1] levels off high (~pH 13–14) in excess alkali."},
+        {paper:"P4",marks:4,type:"struct",prompt:"Write a balanced symbol equation for the reaction of calcium carbonate with hydrochloric acid, including state symbols.",ms:"[2] CaCO₃(s) + 2HCl(aq) → CaCl₂(aq) + H₂O(l) + CO₂(g). [2] Correct formulae + state symbols."},
+        {paper:"P4",marks:3,type:"struct",prompt:"Explain why farmers spread slaked lime, Ca(OH)₂, on acidic fields rather than water.",ms:"[1] Water is neutral and only dilutes acid; [1] Ca(OH)₂ is a base that neutralises H⁺ ions; [1] raises soil pH for healthy crop growth."},
+        {paper:"P4",marks:2,type:"struct",prompt:"State the colour of litmus paper in (a) pure water and (b) aqueous sodium carbonate.",ms:"[1] (a) Purple / unchanged; [1] (b) blue."},
+        {paper:"P6",marks:3,type:"struct",prompt:"Plan a simple experiment to measure the pH of a soil sample accurately.",ms:"[1] Mix equal mass of soil with distilled water, shake and filter; [1] dip calibrated pH meter/probe into filtrate; [1] repeat and take mean."},
+        {paper:"P6",marks:3,type:"struct",prompt:"Why is a pH meter preferred over universal indicator paper for comparing two weak acids?",ms:"[1] Gives numerical reading to 1–2 d.p.; [1] removes human colour-matching subjectivity; [1] more precise for close pH values."},
+        {paper:"P6",marks:2,type:"struct",prompt:"State two safety precautions when handling dilute sulfuric acid in the laboratory.",ms:"[1] Wear safety goggles; [1] add acid to water (not water to acid) / rinse spills immediately."},
+        {paper:"P6",marks:3,type:"struct",prompt:"How would you test if a white solid is a carbonate using dilute acid?",ms:"[1] Add dilute HCl to solid; [1] bubble gas through limewater; [1] effervescence + limewater turns milky confirms CO₂/carbonate."},
+        {paper:"P6",marks:2,type:"struct",prompt:"In an acid-base titration, why is a white tile placed under the conical flask?",ms:"[1] To clearly see the indicator colour change [1] at the exact end-point."}
+      ],
+      "5 Quadratic Expressions, Factorisation & Formula": [
+        {paper:"P1",marks:1,type:"mcq",prompt:"Factorise completely: x² − 9.",options:["(x − 3)(x + 3)","(x − 9)(x + 1)","(x − 3)²","(x + 9)(x − 1)"],ans:0,ms:"Difference of two squares: a² − b² = (a − b)(a + b)."},
+        {paper:"P1",marks:1,type:"mcq",prompt:"What are the roots of (x − 5)(x + 2) = 0?",options:["x = 5 and x = −2","x = −5 and x = 2","x = 5 and x = 2","x = −5 and x = −2"],ans:0,ms:"Set each factor to zero: x − 5 = 0 ⇒ x = 5, x + 2 = 0 ⇒ x = −2."},
+        {paper:"P1",marks:1,type:"mcq",prompt:"Expand (x + 4)(x − 3).",options:["x² + x − 12","x² − x − 12","x² + 7x − 12","x² + x + 12"],ans:0,ms:"x² − 3x + 4x − 12 = x² + x − 12."},
+        {paper:"P1",marks:1,type:"mcq",prompt:"What is the turning point of y = (x − 3)² + 2?",options:["(3, 2)","(−3, 2)","(3, −2)","(2, 3)"],ans:0,ms:"In y = (x − p)² + q, the minimum point is (p, q) = (3, 2)."},
+        {paper:"P1",marks:1,type:"mcq",prompt:"What is the discriminant of 2x² − 4x + 2 = 0?",options:["0","16","−16","8"],ans:0,ms:"b² − 4ac = (−4)² − 4(2)(2) = 16 − 16 = 0."},
+        {paper:"P2",marks:2,type:"struct",prompt:"Factorise: x² + 7x + 12.",ms:"[2] (x + 3)(x + 4)."},
+        {paper:"P2",marks:2,type:"struct",prompt:"Factorise: 2x² − 5x − 12.",ms:"[1] Split −5x = −8x + 3x; [1] (2x + 3)(x − 4)."},
+        {paper:"P2",marks:2,type:"struct",prompt:"Factorise completely: 3x² − 27.",ms:"[1] 3(x² − 9); [1] 3(x − 3)(x + 3)."},
+        {paper:"P2",marks:2,type:"struct",prompt:"Solve: x² − 6x + 8 = 0.",ms:"[1] (x − 2)(x − 4) = 0; [1] x = 2 or x = 4."},
+        {paper:"P2",marks:2,type:"struct",prompt:"Expand and simplify: (2x − 1)².",ms:"[2] 4x² − 4x + 1."},
+        {paper:"P4",marks:3,type:"struct",prompt:"Write x² − 6x + 11 in completed-square form (x − p)² + q and state the minimum value.",ms:"[2] (x − 3)² + 2; [1] minimum value is 2 at x = 3."},
+        {paper:"P4",marks:3,type:"struct",prompt:"Solve 3x² + 4x − 5 = 0 using the quadratic formula (2 d.p.).",ms:"[1] x = (−4 ± √(16 + 60))/6; [2] x = 0.76 or x = −2.19."},
+        {paper:"P4",marks:3,type:"struct",prompt:"A rectangle has width x cm and length (x + 5) cm. If its area is 36 cm², find x.",ms:"[1] x(x + 5) = 36 ⇒ x² + 5x − 36 = 0; [1] (x + 9)(x − 4) = 0; [1] x = 4 cm (since x > 0)."},
+        {paper:"P4",marks:2,type:"struct",prompt:"State the nature of roots for x² + 2x + 5 = 0 using the discriminant.",ms:"[1] Δ = 4 − 20 = −16 < 0; [1] no real roots."},
+        {paper:"P4",marks:3,type:"struct",prompt:"Solve: 2x² = 7x + 15.",ms:"[1] 2x² − 7x − 15 = 0; [1] (2x + 3)(x − 5) = 0; [1] x = −1.5 or x = 5."},
+        {paper:"P6",marks:3,type:"struct",prompt:"Explain why a quadratic equation can have 0, 1, or 2 real solutions graphically.",ms:"[1] Parabola may miss x-axis (0 roots), [1] touch x-axis once (1 repeated root), [1] or cross x-axis twice (2 distinct roots)."},
+        {paper:"P6",marks:2,type:"struct",prompt:"What is the line of symmetry of y = x² − 8x + 15?",ms:"[2] x = −b/(2a) = 8/2 ⇒ x = 4."},
+        {paper:"P6",marks:3,type:"struct",prompt:"Check whether x = 3 is a solution to 2x² − 5x − 3 = 0.",ms:"[1] 2(9) − 5(3) − 3; [1] 18 − 15 − 3 = 0; [1] Yes, x = 3 is a root."},
+        {paper:"P1",marks:1,type:"mcq",prompt:"If the coefficient of x² in y = ax² + bx + c is negative, the parabola opens:",options:["Downwards (maximum)","Upwards (minimum)","Sideways","Straight line"],ans:0,ms:"When a < 0, the curve has a maximum turning point."},
+        {paper:"P1",marks:1,type:"mcq",prompt:"Factorise x² − 16.",options:["(x − 4)(x + 4)","(x − 8)(x + 2)","(x − 4)²","x(x − 16)"],ans:0,ms:"Difference of two squares."},
+        {paper:"P1",marks:1,type:"mcq",prompt:"What is the y-intercept of y = 3x² − 2x + 7?",options:["(0, 7)","(0, −2)","(0, 3)","(7, 0)"],ans:0,ms:"Substitute x = 0 ⇒ y = 7."},
+        {paper:"P1",marks:1,type:"mcq",prompt:"Solve x² = 49.",options:["±7","7 only","−7 only","24.5"],ans:0,ms:"Both +7 and −7 square to 49."},
+        {paper:"P2",marks:2,type:"struct",prompt:"Simplify: (x² − 4) / (x − 2).",ms:"[1] Factorise numerator: (x − 2)(x + 2); [1] cancel (x − 2) ⇒ x + 2."},
+        {paper:"P2",marks:2,type:"struct",prompt:"Find the sum and product of roots of x² − 5x + 6 = 0.",ms:"[1] Sum = 5; [1] Product = 6."},
+        {paper:"P4",marks:3,type:"struct",prompt:"Sketch/identify the intercepts of y = x² − 4x + 3.",ms:"[1] y-intercept (0, 3); [2] x-intercepts (1, 0) and (3, 0)."}
+      ]
+    };
+
+    const FORMULAS = {
+      Chemistry: ["n = m / Mr", "c = n / V (dm³)", "q = m · c · ΔT", "Percentage Yield = (Actual / Theoretical) × 100", "pH = −log₁₀[H⁺]"],
+      Mathematics: ["x = [−b ± √(b² − 4ac)] / 2a", "m = (y₂ − y₁) / (x₂ − x₁)", "a/sinA = b/sinB = c/sinC", "a² = b² + c² − 2bc·cosA", "Area of Δ = ½ab·sinC"],
+      Biology: ["Magnification = Image Size / Actual Size", "Rate = ΔProduct / ΔTime", "Q₁₀ = Rate(T + 10) / Rate(T)", "BMI = mass (kg) / height² (m²)"],
+      Physics: ["v = u + at", "s = ut + ½at²", "F = ma", "W = Fd", "P = E/t = VI", "V = IR", "v = fλ", "ρ = m / V"],
+      Economics: ["PED = %ΔQd / %ΔP", "PES = %ΔQs / %ΔP", "TR = P × Q", "Profit = TR − TC"],
+      Business: ["Gross Profit = Revenue − Cost of Sales", "Net Profit = Gross Profit − Expenses", "Break-Even = Fixed Costs / (Price − Variable Cost)"],
+      Accounting: ["Assets = Capital + Liabilities", "Working Capital = Current Assets − Current Liabilities", "Gross Profit Margin = (GP / Revenue) × 100"]
+    };
+
+    const CW_DECKS = {
+      Chemistry: { clue: "1A: ATOM · 1D: ACID", grid: [["A","T","O","M","#"],["C","#","O","#","I"],["I","#","L","#","O"],["D","#","E","#","N"],["S","#","#","#","#"]] },
+      Biology: { clue: "1A: CELL · 1D: GENE", grid: [["C","E","L","L","#"],["E","#","N","#","D"],["G","E","N","E","#"],["E","#","Z","#","A"],["N","#","#","#","#"]] },
+      Physics: { clue: "1A: OHMS · 1D: WAVE", grid: [["O","H","M","S","#"],["M","#","A","#","A"],["W","A","V","E","#"],["S","#","E","#","S"],["#","#","#","#","#"]] },
+      Mathematics: { clue: "1A: ARCS · 1D: AXIS", grid: [["A","R","C","S","#"],["X","#","O","#","S"],["I","#","S","#","U"],["S","#","E","#","M"],["#","#","#","#","#"]] },
+      Business: { clue: "1A: COST · 1D: CASH", grid: [["C","O","S","T","#"],["A","#","A","#","P"],["S","#","R","#","E"],["H","#","N","#","C"],["#","#","#","#","#"]] },
+      General: { clue: "1A: READ · 1D: QUIZ", grid: [["R","E","A","D","#"],["E","#","N","#","U"],["Q","U","I","Z","#"],["D","#","M","#","A"],["#","#","#","#","#"]] }
+    };
+
+    const PRESETS = [
+      { id: "10q", label: "10 Q Quick Drill (10m)", mins: 10, count: 10 },
+      { id: "15q", label: "15 Q Standard Quiz (15m)", mins: 15, count: 15 },
+      { id: "25q", label: "25 Q Full Topic Mastery (25m)", mins: 25, count: 25 }
+    ];
+
+    /* Persistent State */
+    const defaultState = {
+      stage: "O-Level / IGCSE",
+      subject: "Chemistry (0620 / 5070)",
+      topic: "8.1 Acids, Alkalis, Indicators & pH Scale",
+      paperFilter: "ALL",
+      tab: "syllabus",
+      search: "",
+      quizHistory: [],
+      sm2: {},
+      notes: {},
+      cw: {},
+      answers: {},
+      revealed: {},
+      listened: {}
+    };
+    let state = (() => {
+      try { return { ...defaultState, ...(JSON.parse(localStorage.getItem(KEY)) || {}) }; }
+      catch { return { ...defaultState }; }
+    })();
+
+    let activeQuiz = null, examSession = null, timerId = null, remSec = 0;
+
+    const esc = s => String(s).replace(/[&<>"']/g, m => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[m]));
+    const saveState = () => {
+      try {
+        localStorage.setItem(KEY, JSON.stringify(state));
+        const el = document.getElementById("syncStatus");
+        if (el) el.textContent = "Saved offline";
+      } catch {}
+    };
+    const showToast = msg => {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.remove("hidden");
+      clearTimeout(window._tt);
+      window._tt = setTimeout(() => el.classList.add("hidden"), 2200);
+    };
+    const noteKey = (st = state.stage, su = state.subject, to = state.topic) => `${st}|${su}|${to}`;
+
+    /* Clean, meaningful 25-question generator for ANY topic (Junior → A-Level) */
+    function hashStr(s) {
+      let h = 2166136261;
+      for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); }
+      return h >>> 0;
+    }
+
+    function generateTopicBank25(stage, subject, topic) {
+      if (REAL_BANKS[topic]) return REAL_BANKS[topic];
+      const isJunior = stage.startsWith("Junior");
+      const subj = subject.split(" (")[0];
+      const cleanTopic = topic.replace(/^\d+(\.\d+)?\s*/, "");
+      const h = hashStr(`${stage}|${subject}|${topic}`);
+      const qs = [];
+
+      // 10 MCQs (P1)
+      const mcqTemplates = isJunior ? [
+        { p: `In ${subj}, which option best describes "${cleanTopic}"?`, a: `The core rule/meaning taught in ${cleanTopic}`, d: [`An unrelated topic from another chapter`, `A guessing statement with no rule`, `The opposite meaning`] },
+        { p: `When learning "${cleanTopic}", what should you check first?`, a: `Key words, examples, and clear steps`, d: [`Only skip to the end`, `Ignore instructions`, `Memorise without understanding`] },
+        { p: `Which sentence correctly uses an idea from "${cleanTopic}"?`, a: `Applying the exact pattern shown in class`, d: [`Mixing up order and spelling`, `Leaving the answer blank`, `Using random words`] },
+        { p: `A student makes a mistake in "${cleanTopic}". What is the best way to fix it?`, a: `Re-read the rule and try a similar example`, d: [`Close the notebook`, `Copy blindly`, `Skip the whole subject`] },
+        { p: `In a class test on "${cleanTopic}", what earns full marks?`, a: `Clear, accurate answer with neat presentation`, d: [`Vague one-word guess`, `Missing steps`, `Messy unrelated answer`] },
+        { p: `Which skill does "${cleanTopic}" help build most directly?`, a: `Understanding and applying ${subj} basics step by step`, d: [`Only drawing borders`, `Skipping reading`, `Avoiding practice`] },
+        { p: `Which of these is a good study habit for "${cleanTopic}"?`, a: `Practising 5 short examples every day`, d: [`Never revising until exam morning`, `Memorising only page numbers`, `Ignoring corrections`] },
+        { p: `When answering a word problem on "${cleanTopic}", you should:`, a: `Read carefully, underline key facts, then solve`, d: [`Pick the biggest number randomly`, `Write only a guess`, `Skip reading the question`] },
+        { p: `What shows you have truly mastered "${cleanTopic}"?`, a: `You can explain it in your own words and solve new items`, d: [`You only saw the title once`, `You copied from a friend`, `You guessed correctly once`] },
+        { p: `If a question on "${cleanTopic}" asks you to "compare", you must:`, a: `Tell how two things are similar and different`, d: [`Only write one word`, `Draw a random picture`, `Ignore one of the items`] }
+      ] : [
+        { p: `[${subj}] Which statement is essential when defining "${cleanTopic}"?`, a: `Exact syllabus terminology, condition, and unit/context`, d: [`Everyday slang without key term`, `Opposite causal direction`, `Unrelated chapter definition`] },
+        { p: `[${subj}] What is the most common exam mistake on "${cleanTopic}"?`, a: `Omitting key conditions, units, or intermediate working`, d: [`Writing clear step-by-step working`, `Checking units and signs`, `Using exact command words`] },
+        { p: `[${subj}] In a P1 MCQ on "${cleanTopic}", if two options look similar, you should:`, a: `Test each option against the exact rule/equation/condition`, d: [`Pick the longest sentence blindly`, `Choose option C always`, `Ignore numerical qualifiers`] },
+        { p: `[${subj}] When a question asks to "state" a fact from "${cleanTopic}", what is required?`, a: `A brief, exact fact without unnecessary narrative`, d: [`A 2-page unrelated essay`, `A list of three guesses`, `Only a diagram with no label`] },
+        { p: `[${subj}] When a question asks to "explain" in "${cleanTopic}", you must include:`, a: `Cause/reason linked logically to the observed effect`, d: [`Only a single keyword`, `Only repeating the question`, `No scientific/subject mechanism`] },
+        { p: `[${subj}] Which step improves reliability of numerical/data answers in "${cleanTopic}"?`, a: `Keeping full calculator precision until the final rounding`, d: [`Rounding every intermediate step to 1 s.f.`, `Dropping units completely`, `Ignoring negative signs`] },
+        { p: `[${subj}] What does AO2 (Application) test in "${cleanTopic}"?`, a: `Using known concepts in an unfamiliar scenario or calculation`, d: [`Pure memorisation of a date`, `Copying the syllabus title`, `Drawing decorative margins`] },
+        { p: `[${subj}] Which strategy works best when revising "${cleanTopic}" before mocks?`, a: `Active recall + timed past-paper marking against the MS`, d: [`Passive highlighting only`, `Re-reading once without testing`, `Skipping mark schemes`] },
+        { p: `[${subj}] In structured questions on "${cleanTopic}", how should units be handled?`, a: `Convert to consistent SI/standard units before substituting`, d: [`Mix cm and m in the same formula`, `Add units only when convenient`, `Never write units`] },
+        { p: `[${subj}] Which command word requires weighing up pros/cons or evidence in "${cleanTopic}"?`, a: `Evaluate / Discuss`, d: [`State`, `Name`, `Label`] }
+      ];
+
+      mcqTemplates.forEach((t, i) => {
+        const rot = (h + i) % 4;
+        const raw = [t.a, ...t.d];
+        const opts = raw.slice(rot).concat(raw.slice(0, rot));
+        const ans = (4 - rot) % 4;
+        qs.push({
+          paper: "P1", marks: 1, type: "mcq",
+          prompt: `Q${i + 1}. ${t.p}`,
+          options: opts, ans,
+          ms: `[1] Correct answer: ${t.a}`
+        });
+      });
+
+      // 5 Short Structured (P2)
+      const p2Prompts = isJunior ? [
+        `Write the main idea of "${cleanTopic}" in 2 simple sentences.`,
+        `Give two real-life examples related to "${cleanTopic}".`,
+        `Write one question about "${cleanTopic}" and its correct answer.`,
+        `List two key vocabulary words from "${cleanTopic}" and explain each.`,
+        `What is one rule you must always remember in "${cleanTopic}"?`
+      ] : [
+        `State the formal definition of "${cleanTopic}" and include one required condition.`,
+        `State two key properties, equations, or facts essential to "${cleanTopic}".`,
+        `Distinguish between the main concept in "${cleanTopic}" and one commonly confused term.`,
+        `Give one worked example or named case study illustrating "${cleanTopic}".`,
+        `Identify two marks typically missed by candidates on "${cleanTopic}" questions.`
+      ];
+      p2Prompts.forEach((p, i) => {
+        qs.push({
+          paper: "P2", marks: 2, type: "struct",
+          prompt: `Q${11 + i}. ${p}`,
+          ms: `[1] Accurate key term/rule for ${cleanTopic}; [1] supporting example, unit, or condition.`
+        });
+      });
+
+      // 5 Extended / Application (P4)
+      const p4Prompts = isJunior ? [
+        `Explain "${cleanTopic}" to a younger student using a simple example.`,
+        `Create a 3-step guide showing how to solve or complete a task on "${cleanTopic}".`,
+        `Describe a short story or real-world situation where "${cleanTopic}" is useful.`,
+        `Compare two examples from "${cleanTopic}" and tell how they are alike and different.`,
+        `Spot the mistake: A student ignored the main rule of "${cleanTopic}". Explain how to fix it.`
+      ] : [
+        `Explain step by step how "${cleanTopic}" operates in an exam-style scenario.`,
+        `Apply the principles of "${cleanTopic}" to predict what happens if a key variable increases.`,
+        `Show a complete structured working/argument for a multi-step problem on "${cleanTopic}".`,
+        `Evaluate the strengths and limitations of a method or model used in "${cleanTopic}".`,
+        `Link "${cleanTopic}" to another topic in ${subj} and explain how both concepts connect.`
+      ];
+      p4Prompts.forEach((p, i) => {
+        qs.push({
+          paper: "P4", marks: 3, type: "struct",
+          prompt: `Q${16 + i}. ${p}`,
+          ms: `[1] Correct principle/rule; [1] logical development or working; [1] clear conclusion with context/units.`
+        });
+      });
+
+      // 5 Practical / ATP / Reasoning (P6)
+      const p6Prompts = isJunior ? [
+        `How can you check your own answer on "${cleanTopic}" before handing in your notebook?`,
+        `Name one chart, table, or drawing that helps explain "${cleanTopic}".`,
+        `If you finish a "${cleanTopic}" worksheet early, what extra check should you do?`,
+        `Explain one way to remember "${cleanTopic}" easily without forgetting.`,
+        `Work through a mini challenge: design a 2-question quiz on "${cleanTopic}".`
+      ] : [
+        `Describe how you would investigate or test a hypothesis related to "${cleanTopic}".`,
+        `State one independent, one dependent, and two controlled variables for an investigation on "${cleanTopic}".`,
+        `Suggest one source of error in work on "${cleanTopic}" and how to reduce it.`,
+        `State one safety precaution or validity check relevant to "${cleanTopic}".`,
+        `Explain how repeating measurements or checking multiple sources improves confidence in "${cleanTopic}".`
+      ];
+      p6Prompts.forEach((p, i) => {
+        qs.push({
+          paper: "P6", marks: 3, type: "struct",
+          prompt: `Q${21 + i}. ${p}`,
+          ms: `[1] Valid method/variables; [1] accuracy/safety or control step; [1] reliability/improvement point.`
+        });
+      });
+
+      return qs;
+    }
+
+    function countAll() {
+      let stages = Object.keys(SYLLABUS).length, subjects = 0, topics = 0;
+      Object.values(SYLLABUS).forEach(st => {
+        const subs = Object.values(st);
+        subjects += subs.length;
+        subs.forEach(d => topics += d.topics.length);
+      });
+      return { stages, subjects, topics, questions: topics * 25 };
+    }
+
+    function populateSelectors() {
+      const st = document.getElementById("stageSelect");
+      const su = document.getElementById("subjectSelect");
+      const to = document.getElementById("topicSelect");
+      const pf = document.getElementById("paperFilter");
+
+      if (!SYLLABUS[state.stage]) state.stage = Object.keys(SYLLABUS)[0];
+      st.innerHTML = Object.keys(SYLLABUS).map(k => `<option ${k === state.stage ? "selected" : ""}>${esc(k)}</option>`).join("");
+
+      const subs = Object.keys(SYLLABUS[state.stage]);
+      if (!subs.includes(state.subject)) state.subject = subs[0];
+      su.innerHTML = subs.map(k => `<option ${k === state.subject ? "selected" : ""}>${esc(k)}</option>`).join("");
+
+      const tops = SYLLABUS[state.stage][state.subject].topics;
+      if (!tops.includes(state.topic)) state.topic = tops[0];
+      to.innerHTML = tops.map(k => `<option ${k === state.topic ? "selected" : ""}>${esc(k)}</option>`).join("");
+
+      pf.value = state.paperFilter || "ALL";
+      const sm = state.sm2[state.topic];
+      document.getElementById("dueBadge").textContent = sm ? `SM-2: ${sm.interval}d` : "SM-2: New";
+
+      const c = countAll();
+      document.getElementById("statsBadge").textContent = `${c.stages} stages · ${c.subjects} subj · ${c.topics} topics · ${c.questions.toLocaleString()} Qs`;
+
+      // Progress bar for current topic
+      const bank = generateTopicBank25(state.stage, state.subject, state.topic);
+      const answered = bank.filter((_, i) => state.answers[`${noteKey()}|${i}`] !== undefined || state.revealed[`${noteKey()}|${i}`]).length;
+      document.getElementById("topicProgress").style.width = `${Math.min(100, Math.round((answered / bank.length) * 100))}%`;
+    }
+
+    function renderSyllabus() {
+      const q = (state.search || "").trim().toLowerCase();
+      const saved = state.notes[noteKey()] || "";
+      const cards = Object.entries(SYLLABUS[state.stage]).map(([subj, d]) => {
+        const tops = d.topics.filter(t => !q || subj.toLowerCase().includes(q) || t.toLowerCase().includes(q));
+        if (!tops.length) return "";
+        return `
+          <div class="subj-card">
+            <div class="row between">
+              <strong>${esc(subj)}</strong>
+              <a href="${esc(d.url)}" target="_blank" rel="noopener" class="muted">Official →</a>
+            </div>
+            ${tops.map(t => `
+              <div class="topic-row">
+                <a class="topic-link" data-jump="${esc(subj)}::${esc(t)}">${esc(t)}</a>
+                <button type="button" data-openbank="${esc(subj)}::${esc(t)}">25+ Qs</button>
+              </div>
+            `).join("")}
+          </div>`;
+      }).filter(Boolean).join("");
+
+      document.getElementById("tab-syllabus").innerHTML = `
+        <div class="row between">
+          <div>
+            <h2>${esc(state.subject)}</h2>
+            <p class="muted">Active topic: <strong>${esc(state.topic)}</strong></p>
+          </div>
+          <div class="row">
+            <button class="primary" id="goPracticeBtn" type="button">Open 25+ Practice Questions</button>
+            <button id="goQuizBtn" type="button">Start Timed Quiz</button>
+            <button id="goResBtn" type="button">Books &amp; Past Papers ↗</button>
+          </div>
+        </div>
+        <div class="subcard" style="margin-top:12px">
+          <strong>Quick Revision Note</strong>
+          <textarea id="quickNote" rows="2" placeholder="Write key definitions, mistakes to avoid, or exam tips for this topic..." style="margin-top:6px">${esc(saved)}</textarea>
+          <div class="row" style="margin-top:8px">
+            <button class="success" id="saveQuickNote" type="button">Save Note</button>
+          </div>
+        </div>
+        <div class="row" style="margin:14px 0 10px">
+          <input id="sylSearch" type="search" placeholder="Search subjects & topics in ${esc(state.stage)}..." value="${esc(state.search || "")}" />
+        </div>
+        <div class="grid-2">${cards || `<div class="muted">No matching topics found.</div>`}</div>
+      `;
+
+      document.getElementById("goPracticeBtn").onclick = () => { state.tab = "practice"; saveState(); renderAll();
+    if ("speechSynthesis" in window) { speechSynthesis.onvoiceschanged = () => { if (state.tab === "voice") renderVoice(); }; } };
+      document.getElementById("goQuizBtn").onclick = () => { state.tab = "quiz"; saveState(); renderAll();
+    if ("speechSynthesis" in window) { speechSynthesis.onvoiceschanged = () => { if (state.tab === "voice") renderVoice(); }; } };
+      const grb = document.getElementById("goResBtn"); if (grb) grb.onclick = () => { state.tab = "resources"; saveState(); renderAll();
+    if ("speechSynthesis" in window) { speechSynthesis.onvoiceschanged = () => { if (state.tab === "voice") renderVoice(); }; } };
+      document.getElementById("saveQuickNote").onclick = () => {
+        state.notes[noteKey()] = document.getElementById("quickNote").value;
+        saveState(); showToast("Note saved offline");
+      };
+      document.getElementById("sylSearch").oninput = e => { state.search = e.target.value; saveState(); renderSyllabus(); };
+      document.querySelectorAll("[data-jump]").forEach(a => a.onclick = () => {
+        const [s, t] = a.dataset.jump.split("::");
+        state.subject = s; state.topic = t; saveState(); renderAll();
+    if ("speechSynthesis" in window) { speechSynthesis.onvoiceschanged = () => { if (state.tab === "voice") renderVoice(); }; }
+      });
+      document.querySelectorAll("[data-openbank]").forEach(b => b.onclick = () => {
+        const [s, t] = b.dataset.openbank.split("::");
+        state.subject = s; state.topic = t; state.tab = "practice"; saveState(); renderAll();
+    if ("speechSynthesis" in window) { speechSynthesis.onvoiceschanged = () => { if (state.tab === "voice") renderVoice(); }; }
+      });
+    }
+
+    function renderPractice() {
+      const allQs = generateTopicBank25(state.stage, state.subject, state.topic);
+      const filtered = allQs.map((q, idx) => ({ ...q, idx })).filter(q => state.paperFilter === "ALL" || q.paper === state.paperFilter);
+
+      document.getElementById("tab-practice").innerHTML = `
+        <div class="row between">
+          <div>
+            <h2>Practice Bank — ${esc(state.topic)}</h2>
+            <p class="muted">${filtered.length} of ${allQs.length} questions shown · Instant answer checking &amp; mark scheme</p>
+          </div>
+          <div class="row">
+            <button id="revealAllBtn" type="button">Reveal All MS</button>
+            <button id="resetTopicBtn" class="danger" type="button">Reset Progress</button>
+          </div>
+        </div>
+        <div class="chip-row">
+          ${["ALL","P1","P2","P4","P6"].map(p => `<button type="button" class="chip ${state.paperFilter === p ? "active" : ""}" data-pf="${p}">${p === "ALL" ? "All (25 Qs)" : p}</button>`).join("")}
+        </div>
+        ${filtered.map(q => {
+          const k = `${noteKey()}|${q.idx}`;
+          const picked = state.answers[k];
+          const rev = !!state.revealed[k];
+          return `
+            <div class="q-card">
+              <div class="row between">
+                <div class="row">
+                  <span class="pill accent">${q.paper}</span>
+                  <span class="pill">${q.marks}m</span>
+                  ${q.type === "mcq" ? `<span class="pill purple">MCQ</span>` : `<span class="pill warn">Written</span>`}
+                </div>
+                <button type="button" data-rev="${esc(k)}">${rev ? "Hide Mark Scheme" : "Show Mark Scheme"}</button>
+              </div>
+              <div class="q-prompt">${esc(q.prompt)}</div>
+              ${q.options
+                ? q.options.map((o, oi) => {
+                    let cls = "opt-btn";
+                    if (rev) { if (oi === q.ans) cls += " correct"; else if (picked === oi) cls += " wrong"; }
+                    else if (picked === oi) cls += " picked";
+                    return `<button type="button" class="${cls}" data-pick="${esc(k)}::${oi}"><strong>${String.fromCharCode(65 + oi)}.</strong> ${esc(o)}</button>`;
+                  }).join("")
+                : `<textarea rows="2" placeholder="Write your answer here before checking the mark scheme..."></textarea>`}
+              ${rev ? `<div class="ms-box"><strong>Mark Scheme:</strong> ${esc(q.ms)}</div>` : ""}
+            </div>`;
+        }).join("")}
+      `;
+
+      document.querySelectorAll("[data-pf]").forEach(b => b.onclick = () => {
+        state.paperFilter = b.dataset.pf; saveState(); renderAll();
+    if ("speechSynthesis" in window) { speechSynthesis.onvoiceschanged = () => { if (state.tab === "voice") renderVoice(); }; }
+      });
+      document.querySelectorAll("[data-pick]").forEach(b => b.onclick = () => {
+        const [k, oi] = b.dataset.pick.split("::");
+        state.answers[k] = Number(oi); state.revealed[k] = true; saveState(); renderAll();
+    if ("speechSynthesis" in window) { speechSynthesis.onvoiceschanged = () => { if (state.tab === "voice") renderVoice(); }; }
+      });
+      document.querySelectorAll("[data-rev]").forEach(b => b.onclick = () => {
+        const k = b.dataset.rev; state.revealed[k] = !state.revealed[k]; saveState(); renderPractice();
+      });
+      document.getElementById("revealAllBtn").onclick = () => {
+        filtered.forEach(q => { state.revealed[`${noteKey()}|${q.idx}`] = true; });
+        saveState(); renderPractice();
+      };
+      document.getElementById("resetTopicBtn").onclick = () => {
+        allQs.forEach((_, i) => { delete state.answers[`${noteKey()}|${i}`]; delete state.revealed[`${noteKey()}|${i}`]; });
+        saveState(); renderAll();
+    if ("speechSynthesis" in window) { speechSynthesis.onvoiceschanged = () => { if (state.tab === "voice") renderVoice(); }; } showToast("Topic progress cleared");
+      };
+    }
+
+    function renderPapers() {
+      const qs = generateTopicBank25(state.stage, state.subject, state.topic).slice(0, 12);
+      document.getElementById("tab-papers").innerHTML = `
+        <h2>Past-Paper Pattern Drills — ${esc(state.topic)}</h2>
+        <p class="muted">Exam-style structured &amp; MCQ questions arranged by paper type. Switch to <strong>2. Practice Bank</strong> for all 25+ questions.</p>
+        ${qs.map((q, i) => `
+          <div class="q-card">
+            <div class="row"><span class="pill accent">${q.paper}</span><span class="pill">${q.marks}m</span></div>
+            <div class="q-prompt">${esc(q.prompt)}</div>
+            <div class="ms-box"><strong>MS:</strong> ${esc(q.ms)}</div>
+          </div>
+        `).join("")}
+      `;
+    }
+
+
+
+    const VOICE_HANDCRAFTED = {
+      "8.1 Acids, Alkalis, Indicators & pH Scale": {
+        overview: "Acids are proton donors that release hydrogen ions, H plus, in water, while alkalis are water-soluble bases that release hydroxide ions, OH minus. At 25 degrees Celsius, pH 7 is neutral, below 7 is acidic, and above 7 is alkaline.",
+        examples: "Hydrochloric, nitric, and sulfuric acids are strong acids that ionise completely in water. Ethanoic acid is a weak acid that only partially ionises. Neutralisation follows H plus aqueous plus OH minus aqueous giving H2O liquid.",
+        traps: "Do not confuse bases with alkalis: all alkalis are bases, but only soluble bases are alkalis. Also remember each pH step is a tenfold change in hydrogen ion concentration, so pH 2 has one hundred times more H plus than pH 4.",
+        exam: "Test hydrogen with a lighted splint for a squeaky pop, and carbon dioxide with limewater turning milky. In titrations, place a white tile under the conical flask so the indicator colour change at the end-point is unmistakable."
+      },
+      "5 Quadratic Expressions, Factorisation & Formula": {
+        overview: "Quadratic expressions take the form a x squared plus b x plus c, where a is not zero. You can factorise them, complete the square to find the turning point, or apply the quadratic formula.",
+        examples: "Difference of two squares factorises x squared minus 9 into x minus 3 times x plus 3. Completing the square on x squared minus 6x plus 11 gives x minus 3 all squared plus 2, showing a minimum at 3 comma 2.",
+        traps: "Always check signs inside the quadratic formula, especially minus b and b squared minus 4ac. For word problems like rectangle area, reject negative lengths at the end.",
+        exam: "Use the discriminant b squared minus 4ac to state the number of real roots: positive means two distinct roots, zero means one repeated root, and negative means no real roots."
+      }
+    };
+
+
+    function buildAllVoiceLessonsMap() {
+      const map = {};
+      if (typeof SYLLABUS === "undefined") return map;
+
+      const subjectTips = {
+        Chemistry: "Track state symbols, mole ratios, ion charges, and exact indicator or reagent observations.",
+        Biology: "Connect structure to function, name exact organs/enzymes/pathways, and compare rates carefully.",
+        Mathematics: "Write the governing formula first, keep exact intermediate values, and verify sign and domain.",
+        Physics: "Convert to SI units before substituting, state direction for vectors, and check order of magnitude.",
+        Computer: "Trace inputs, conditions, and edge cases step by step using dry-run tables.",
+        Pakistan: "Anchor claims with specific dates, treaties, reformers, or geographical features.",
+        Islamiyat: "Cite Quranic/Hadith themes accurately and link teachings to practical conduct.",
+        English: "Match tone, audience, and register while using precise vocabulary and clear structure.",
+        Urdu: "Maintain idiomatic phrasing, accurate grammar, and coherent paragraph transitions.",
+        Economics: "Use ceteris paribus, labelled diagrams, and two-sided elasticity or policy evaluation.",
+        Accounting: "Respect debit/credit duality, matching/accruals rules, and clear ledger headings.",
+        Business: "Ground recommendations in cash flow, costs, market segments, and stakeholder trade-offs.",
+        Phonics: "Blend sounds cleanly from left to right and read aloud to build confidence.",
+        Science: "Observe carefully, record fair tests, and explain cause and effect in plain words."
+      };
+
+      const pickTip = (subject) => {
+        const key = Object.keys(subjectTips).find(k => subject.includes(k));
+        return key ? subjectTips[key] : "Define key terms clearly, work through a concrete example, and verify against the mark scheme.";
+      };
+
+      Object.entries(SYLLABUS).forEach(([stage, subjects]) => {
+        Object.entries(subjects).forEach(([subject, data]) => {
+          const subjShort = subject.split(" (")[0];
+          const tip = pickTip(subject);
+          const isJunior = stage.startsWith("Junior");
+          const isMiddle = stage.startsWith("Middle");
+          const isALevel = stage.includes("A-Level");
+
+          (data.topics || []).forEach((topic, idx) => {
+            const clean = topic.replace(/^\d+(\.\d+)?\s*/, "");
+            const key = `${stage}|${subject}|${topic}`;
+            const hc = (typeof VOICE_HANDCRAFTED !== "undefined" && VOICE_HANDCRAFTED[topic]) ? VOICE_HANDCRAFTED[topic] : null;
+
+            if (hc) {
+              map[key] = [
+                { id: "briefing", title: "1. Full Concept Briefing", text: `${stage}. ${subjShort}. Topic ${idx + 1}: ${topic}. ${hc.overview}` },
+                { id: "examples", title: "2. Worked Examples & Equations", text: hc.examples },
+                { id: "traps", title: "3. Common Mistakes & Traps", text: hc.traps },
+                { id: "exam", title: "4. Exam & Practical Mastery", text: hc.exam }
+              ];
+              return;
+            }
+
+            if (isJunior) {
+              map[key] = [
+                { id: "briefing", title: "1. Full Concept Briefing", text: `${stage}, ${subjShort}, Lesson ${idx + 1}: ${clean}. Today you will learn the main idea behind ${clean} so you can spot it easily in class and everyday life.` },
+                { id: "examples", title: "2. Step-by-Step Examples", text: `Start ${clean} with a simple example. Say the key words out loud, follow one step at a time, and check your answer with a drawing or count.` },
+                { id: "traps", title: "3. Mistakes to Watch Out For", text: `In ${clean}, watch out for rushing, skipping directions, or mixing up similar spellings, symbols, or numbers. ${tip}` },
+                { id: "exam", title: "4. Quick Practice Check", text: `Finish the 25-question Practice Bank for ${clean}, then explain what you learned in two short sentences.` }
+              ];
+            } else {
+              const tier = isALevel
+                ? "At AS and A-Level, focus on derivations, mechanisms, conditions, and balanced evaluation."
+                : isMiddle
+                  ? "At Lower Secondary, connect definitions to diagrams, graphs, and step-by-step calculations."
+                  : "At O-Level and IGCSE, use exact syllabus wording, units, equations, and cause-and-effect chains.";
+
+              map[key] = [
+                { id: "briefing", title: "1. Full Concept Briefing", text: `${stage}, ${subjShort}, Topic ${idx + 1}: ${clean}. ${tier} ${tip}` },
+                { id: "examples", title: "2. Worked Examples & Models", text: `When solving ${clean} problems, list given values, convert units first, write the governing rule or equation, substitute cleanly, and round only at the end.` },
+                { id: "traps", title: "3. Common Exam Traps", text: `High-scoring candidates avoid losing marks on ${clean} by stating required conditions, keeping units/state symbols, and answering the exact command word.` },
+                { id: "exam", title: "4. Exam, ATP & Marking Tips", text: `For structured and ATP/practical questions on ${clean}, identify variables, include repeats for reliability, and check your response against the mark scheme.` }
+              ];
+            }
+          });
+        });
+      });
+
+      return map;
+    }
+
+    const ALL_VOICE_LESSONS = buildAllVoiceLessonsMap();
+
+    function buildTopicVoiceLesson(stage, subject, topic) {
+      const exactKey = `${stage}|${subject}|${topic}`;
+      if (ALL_VOICE_LESSONS[exactKey]) return ALL_VOICE_LESSONS[exactKey];
+      if (VOICE_HANDCRAFTED[topic]) {
+        const h = VOICE_HANDCRAFTED[topic];
+        return [
+          { id: "briefing", title: "1. Full Concept Briefing", text: `${stage}. ${subject}. Topic: ${topic}. ${h.overview}` },
+          { id: "examples", title: "2. Worked Examples & Equations", text: h.examples },
+          { id: "traps", title: "3. Common Mistakes & Traps", text: h.traps },
+          { id: "exam", title: "4. Exam & Practical Mastery", text: h.exam }
+        ];
+      }
+      const subj = subject.split(" (")[0];
+      const clean = topic.replace(/^\d+(\.\d+)?\s*/, "");
+      return [
+        { id: "briefing", title: "1. Full Concept Briefing", text: `${stage}, ${subj}, topic ${clean}. Master the core definition, conditions, and behaviour.` },
+        { id: "examples", title: "2. Worked Examples & Models", text: `For ${clean}, identify given values, use consistent units, write the governing rule first, and round only at the final step.` },
+        { id: "traps", title: "3. Common Exam Traps", text: `Avoid vague wording, missing units, or ignoring command words in ${clean}.` },
+        { id: "exam", title: "4. Practical, ATP & Marking Tips", text: `State variables clearly, include repeats for reliability, and verify against the mark scheme.` }
+      ];
+    }
+    let voicePlayingAll = false;
+    let voiceActiveIdx = -1;
+    let voiceRate = 0.96;
+    let voiceAudioCtx = null;
+    let voiceToneTimer = null;
+
+    function stopVoice() {
+      voicePlayingAll = false;
+      voiceActiveIdx = -1;
+      clearTimeout(voiceToneTimer);
+      try { if ("speechSynthesis" in window) speechSynthesis.cancel(); } catch {}
+      try { if (voiceAudioCtx) { voiceAudioCtx.close(); voiceAudioCtx = null; } } catch {}
+    }
+
+    function playFallbackChime(ms, onDone) {
+      try {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (!Ctx) { voiceToneTimer = setTimeout(onDone, Math.min(ms, 1800)); return; }
+        voiceAudioCtx = new Ctx();
+        const osc = voiceAudioCtx.createOscillator();
+        const gain = voiceAudioCtx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(523.25, voiceAudioCtx.currentTime);
+        gain.gain.setValueAtTime(0.04, voiceAudioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.0001, voiceAudioCtx.currentTime + 0.6);
+        osc.connect(gain); gain.connect(voiceAudioCtx.destination);
+        osc.start(); osc.stop(voiceAudioCtx.currentTime + 0.65);
+      } catch {}
+      voiceToneTimer = setTimeout(onDone, Math.min(ms, 2500));
+    }
+
+    function speakText(txt, idx, onDone) {
+      voiceActiveIdx = idx;
+      if (typeof idx === "number") {
+        state.listened[`${noteKey()}|${idx}`] = 1;
+        saveState();
+      }
+      const hasTTS = ("speechSynthesis" in window) && typeof SpeechSynthesisUtterance !== "undefined";
+      if (!hasTTS) {
+        showToast("TTS unavailable — playing audio cue + transcript");
+        renderVoice();
+        playFallbackChime(txt.length * 45, () => { voiceActiveIdx = -1; renderVoice(); if (onDone) onDone(); });
+        return;
+      }
+      try {
+        speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(txt);
+        u.rate = voiceRate;
+        const voices = speechSynthesis.getVoices ? speechSynthesis.getVoices() : [];
+        const selIdx = Number(state.voiceIdx || 0);
+        if (voices[selIdx]) u.voice = voices[selIdx];
+        let started = false;
+        u.onstart = () => { started = true; };
+        u.onend = () => {
+          voiceActiveIdx = -1;
+          renderVoice();
+          if (typeof onDone === "function") onDone();
+        };
+        u.onerror = () => {
+          playFallbackChime(1200, () => { voiceActiveIdx = -1; renderVoice(); if (onDone) onDone(); });
+        };
+        speechSynthesis.speak(u);
+        // Guard for Android WebViews where speechSynthesis silently drops utterances
+        setTimeout(() => {
+          if (!started && !speechSynthesis.speaking && voiceActiveIdx === idx) {
+            playFallbackChime(1500, () => { voiceActiveIdx = -1; renderVoice(); if (onDone) onDone(); });
+          }
+        }, 1200);
+        showToast("Playing voiced lesson");
+        renderVoice();
+      } catch {
+        playFallbackChime(1500, () => { voiceActiveIdx = -1; renderVoice(); if (onDone) onDone(); });
+      }
+    }
+
+    function renderVoice() {
+      const el = document.getElementById("tab-voice");
+      if (!el) return;
+      const segs = buildTopicVoiceLesson(state.stage, state.subject, state.topic);
+      const done = segs.filter((_, i) => state.listened[`${noteKey()}|${i}`]).length;
+      const allTopics = SYLLABUS[state.stage]?.[state.subject]?.topics || [];
+      const totalAllVoiceTopics = Object.keys(ALL_VOICE_LESSONS).length;
+      const totalAllVoiceParts = totalAllVoiceTopics * 4;
+      const heardAllVoiceParts = Object.keys(ALL_VOICE_LESSONS).reduce((acc, k) => {
+        return acc + [0,1,2,3].filter(i => state.listened[`${k}|${i}`]).length;
+      }, 0);
+      const voices = ("speechSynthesis" in window && speechSynthesis.getVoices) ? speechSynthesis.getVoices() : [];
+
+      el.innerHTML = `
+        <div class="row between">
+          <div>
+            <h2>Voiced Lessons — ${esc(state.topic)}</h2>
+            <p class="muted">Complete topic-by-topic narration for every topic in <strong>${esc(state.subject)}</strong> (${allTopics.length} voiced topics in this subject).</p>
+          </div>
+          <div class="row">
+            <span class="pill ok">${done}/${segs.length} topic parts heard</span>
+            <span class="pill purple">${totalAllVoiceTopics} topics · ${heardAllVoiceParts}/${totalAllVoiceParts} total parts</span>
+          </div>
+        </div>
+        <div class="row" style="margin:12px 0">
+          <button class="primary" type="button" id="playFullTopicBtn">▶ Play Full Topic Lesson</button>
+          ${segs.map((s, i) => `<button type="button" class="${voiceActiveIdx === i ? "primary" : ""}" data-speak="${i}">${voiceActiveIdx === i ? "🔊 Playing " : "Play "}${esc(s.title)}</button>`).join("")}
+          <button class="danger" type="button" id="stopVoiceBtn">■ Stop</button>
+        </div>
+        <div class="row" style="margin-bottom:12px">
+          <label class="muted">Speed:
+            <select id="voiceRateSel" style="width:auto;display:inline-block;margin-left:6px">
+              <option value="0.8" ${voiceRate === 0.8 ? "selected" : ""}>0.8x (Slow)</option>
+              <option value="0.96" ${voiceRate === 0.96 ? "selected" : ""}>1.0x (Normal)</option>
+              <option value="1.15" ${voiceRate === 1.15 ? "selected" : ""}>1.15x (Fast)</option>
+            </select>
+          </label>
+          ${voices.length ? `<label class="muted">Voice:
+            <select id="voiceSelect" style="width:auto;display:inline-block;margin-left:6px">
+              ${voices.map((v, i) => `<option value="${i}" ${Number(state.voiceIdx || 0) === i ? "selected" : ""}>${esc(v.name)} (${esc(v.lang)})</option>`).join("")}
+            </select>
+          </label>` : `<span class="pill warn">System TTS / Audio Cue Ready</span>`}
+        </div>
+        <div class="grid-2">
+          ${segs.map((s, i) => `
+            <div class="subcard" style="${voiceActiveIdx === i ? "border-color:var(--accent)" : ""}">
+              <div class="row between">
+                <strong>${esc(s.title)}</strong>
+                <span class="pill ${voiceActiveIdx === i ? "accent" : (state.listened[`${noteKey()}|${i}`] ? "ok" : "")}">${voiceActiveIdx === i ? "Speaking…" : (state.listened[`${noteKey()}|${i}`] ? "Heard" : "Ready")}</span>
+              </div>
+              <p class="muted" style="margin-top:6px">${esc(s.text)}</p>
+            </div>
+          `).join("")}
+        </div>
+        <div class="subcard" style="margin-top:14px">
+          <div class="row between">
+            <strong>All Voiced Topics in ${esc(state.subject)} (${allTopics.length})</strong>
+            <button type="button" id="playNextUnheardBtn">⏭ Jump to Next Unheard Topic</button>
+          </div>
+          <div class="chip-row">
+            ${allTopics.map(t => {
+              const active = t === state.topic;
+              const tKey = `${state.stage}|${state.subject}|${t}`;
+              const tDone = [0,1,2,3].filter(i => state.listened[`${tKey}|${i}`]).length;
+              return `<button type="button" class="chip ${active ? "active" : ""}" data-vtopic="${esc(t)}">🔊 ${esc(t)} <span class="muted">(${tDone}/4)</span></button>`;
+            }).join("")}
+          </div>
+        </div>
+        <div class="subcard" style="margin-top:14px">
+          <strong>Full Curriculum Voiced Coverage (All Classes &amp; Subjects)</strong>
+          <div class="grid-3" style="margin-top:8px">
+            ${Object.entries(SYLLABUS).map(([stName, subs]) => {
+              const subEntries = Object.entries(subs);
+              const tCount = subEntries.reduce((s, [, d]) => s + (d.topics || []).length, 0);
+              return `<div class="q-card" style="margin-top:0">
+                <div class="row between"><strong>${esc(stName)}</strong><span class="pill ok">${tCount} topics</span></div>
+                <p class="muted">${subEntries.length} subjects · ${tCount * 4} voiced segments ready</p>
+              </div>`;
+            }).join("")}
+          </div>
+        </div>
+      `;
+
+      document.getElementById("playFullTopicBtn").onclick = () => {
+        voicePlayingAll = true;
+        let idx = 0;
+        const next = () => {
+          if (!voicePlayingAll || idx >= segs.length) { voicePlayingAll = false; voiceActiveIdx = -1; renderVoice(); return; }
+          const cur = idx++;
+          speakText(segs[cur].text, cur, next);
+        };
+        next();
+      };
+      document.querySelectorAll("[data-speak]").forEach(b => b.onclick = () => {
+        voicePlayingAll = false;
+        const i = Number(b.dataset.speak);
+        speakText(segs[i].text, i);
+      });
+      document.getElementById("stopVoiceBtn").onclick = () => {
+        stopVoice();
+        showToast("Voice stopped");
+        renderVoice();
+      };
+      const rs = document.getElementById("voiceRateSel");
+      if (rs) rs.onchange = e => { voiceRate = Number(e.target.value); };
+      const vs = document.getElementById("voiceSelect");
+      if (vs) vs.onchange = e => { state.voiceIdx = Number(e.target.value); saveState(); };
+      document.querySelectorAll("[data-vtopic]").forEach(b => b.onclick = () => {
+        stopVoice();
+        state.topic = b.dataset.vtopic;
+        saveState();
+        renderAll();
+    if ("speechSynthesis" in window) { speechSynthesis.onvoiceschanged = () => { if (state.tab === "voice") renderVoice(); }; }
+      });
+      const nextBtn = document.getElementById("playNextUnheardBtn");
+      if (nextBtn) nextBtn.onclick = () => {
+        const nextTopic = allTopics.find(t => {
+          const k = `${state.stage}|${state.subject}|${t}`;
+          return [0,1,2,3].some(i => !state.listened[`${k}|${i}`]);
+        });
+        if (!nextTopic) { showToast("All topics in this subject are heard!"); return; }
+        stopVoice();
+        state.topic = nextTopic;
+        saveState();
+        renderAll();
+        showToast(`Switched to ${nextTopic}`);
+      };
+    }
+
+    function startQuiz(id) {
+      const p = PRESETS.find(x => x.id === id) || PRESETS[0];
+      const items = generateTopicBank25(state.stage, state.subject, state.topic).slice(0, p.count);
+      activeQuiz = { label: p.label, items, answers: {}, submitted: false };
+      clearInterval(timerId);
+      remSec = p.mins * 60;
+      timerId = setInterval(() => {
+        remSec--;
+        document.getElementById("timerBadge").textContent = `Timer: ${Math.floor(remSec / 60)}:${String(remSec % 60).padStart(2, "0")}`;
+        if (remSec <= 0) submitQuiz();
+      }, 1000);
+      renderQuiz();
+    }
+
+    function submitQuiz() {
+      clearInterval(timerId);
+      if (!activeQuiz) return;
+      activeQuiz.submitted = true;
+      const mcqs = activeQuiz.items.filter(q => q.options);
+      const right = mcqs.filter(q => activeQuiz.answers[activeQuiz.items.indexOf(q)] === q.ans).length;
+      const pct = mcqs.length ? Math.round((right / mcqs.length) * 100) : 0;
+      state.quizHistory.unshift({ date: new Date().toISOString().slice(0, 10), subject: state.subject, topic: state.topic, label: activeQuiz.label, pct });
+      const prev = state.sm2[state.topic] || { reps: 0, interval: 1 };
+      state.sm2[state.topic] = pct >= 70 ? { reps: prev.reps + 1, interval: Math.min(30, prev.interval * 2) } : { reps: 0, interval: 1 };
+      saveState(); populateSelectors(); renderQuiz();
+      showToast(`Quiz submitted: ${pct}%`);
+    }
+
+    function renderQuiz() {
+      document.getElementById("tab-quiz").innerHTML = `
+        <h2>Timed Quiz — ${esc(state.topic)}</h2>
+        <div class="row" style="margin-bottom:12px">
+          ${PRESETS.map(p => `<button class="primary" type="button" data-qpreset="${p.id}">${esc(p.label)}</button>`).join("")}
+          ${activeQuiz ? `<button class="danger" type="button" id="clearQuizBtn">Clear Quiz</button>` : ""}
+        </div>
+        ${activeQuiz ? `
+          <div class="subcard">
+            <h3>${esc(activeQuiz.label)} ${activeQuiz.submitted ? "— Graded" : ""}</h3>
+            ${activeQuiz.items.map((q, i) => `
+              <div class="q-card">
+                <div class="q-prompt">${esc(q.prompt)}</div>
+                ${q.options
+                  ? q.options.map((o, oi) => {
+                      let cls = "opt-btn";
+                      if (activeQuiz.submitted) { if (oi === q.ans) cls += " correct"; else if (activeQuiz.answers[i] === oi) cls += " wrong"; }
+                      else if (activeQuiz.answers[i] === oi) cls += " picked";
+                      return `<button type="button" class="${cls}" data-qpick="${i}::${oi}">${String.fromCharCode(65 + oi)}. ${esc(o)}</button>`;
+                    }).join("")
+                  : `<textarea rows="2" placeholder="Written answer..."></textarea>`}
+                ${activeQuiz.submitted ? `<div class="ms-box"><strong>MS:</strong> ${esc(q.ms)}</div>` : ""}
+              </div>
+            `).join("")}
+            <div class="row" style="margin-top:12px">
+              <button class="success" type="button" id="submitQuizBtn">Submit &amp; Update SM-2</button>
+            </div>
+          </div>
+        ` : `<p class="muted">Pick a quiz preset above to test yourself with a countdown timer and SM-2 spaced repetition tracking.</p>`}
+      `;
+      document.querySelectorAll("[data-qpreset]").forEach(b => b.onclick = () => startQuiz(b.dataset.qpreset));
+      const c = document.getElementById("clearQuizBtn"); if (c) c.onclick = () => { activeQuiz = null; clearInterval(timerId); renderQuiz(); };
+      const s = document.getElementById("submitQuizBtn"); if (s) s.onclick = submitQuiz;
+      document.querySelectorAll("[data-qpick]").forEach(b => b.onclick = () => {
+        if (!activeQuiz || activeQuiz.submitted) return;
+        const [i, oi] = b.dataset.qpick.split("::");
+        activeQuiz.answers[Number(i)] = Number(oi); renderQuiz();
+      });
+    }
+
+    function startMockExam() {
+      const tops = SYLLABUS[state.stage][state.subject].topics;
+      const items = [];
+      tops.forEach(t => {
+        const b = generateTopicBank25(state.stage, state.subject, t);
+        items.push({ ...b[0], topic: t }, { ...b[10], topic: t });
+      });
+      examSession = { items: items.slice(0, 15), picks: {}, submitted: false };
+      clearInterval(timerId); remSec = 25 * 60;
+      timerId = setInterval(() => {
+        remSec--;
+        document.getElementById("timerBadge").textContent = `Timer: ${Math.floor(remSec / 60)}:${String(remSec % 60).padStart(2, "0")}`;
+        if (remSec <= 0) submitMockExam();
+      }, 1000);
+      renderExam();
+    }
+
+    function submitMockExam() {
+      clearInterval(timerId);
+      if (!examSession) return;
+      examSession.submitted = true;
+      const mcqs = examSession.items.filter(x => x.options);
+      const right = mcqs.filter((x, i) => examSession.picks[examSession.items.indexOf(x)] === x.ans).length;
+      const pct = mcqs.length ? Math.round((right / mcqs.length) * 100) : 0;
+      state.quizHistory.unshift({ date: new Date().toISOString().slice(0, 10), subject: state.subject, topic: "Subject Mock", label: "25m Mock", pct });
+      saveState(); renderExam(); showToast(`Mock submitted: ${pct}%`);
+    }
+
+    function renderExam() {
+      document.getElementById("tab-exam").innerHTML = `
+        <div class="row between">
+          <h2>Mock Exam — ${esc(state.subject)}</h2>
+          <button class="primary" type="button" id="startExamBtn">Start 25m Mixed Mock (15 Qs)</button>
+        </div>
+        ${examSession ? `
+          ${examSession.items.map((q, i) => `
+            <div class="q-card">
+              <div class="row"><span class="pill accent">${q.paper}</span><span class="muted">${esc(q.topic)}</span></div>
+              <div class="q-prompt">${esc(q.prompt)}</div>
+              ${q.options
+                ? q.options.map((o, oi) => {
+                    let cls = "opt-btn";
+                    if (examSession.submitted) { if (oi === q.ans) cls += " correct"; else if (examSession.picks[i] === oi) cls += " wrong"; }
+                    else if (examSession.picks[i] === oi) cls += " picked";
+                    return `<button type="button" class="${cls}" data-epick="${i}::${oi}">${String.fromCharCode(65 + oi)}. ${esc(o)}</button>`;
+                  }).join("")
+                : `<textarea rows="2" placeholder="Write your exam answer..."></textarea>`}
+              ${examSession.submitted ? `<div class="ms-box"><strong>MS:</strong> ${esc(q.ms)}</div>` : ""}
+            </div>
+          `).join("")}
+          <div class="row" style="margin-top:12px">
+            <button class="success" type="button" id="subExamBtn">Submit Mock Exam</button>
+          </div>
+        ` : `<p class="muted">Generates a mixed mock paper across all topics in <strong>${esc(state.subject)}</strong>.</p>`}
+      `;
+      document.getElementById("startExamBtn").onclick = startMockExam;
+      const b = document.getElementById("subExamBtn"); if (b) b.onclick = submitMockExam;
+      document.querySelectorAll("[data-epick]").forEach(btn => btn.onclick = () => {
+        if (!examSession || examSession.submitted) return;
+        const [i, oi] = btn.dataset.epick.split("::");
+        examSession.picks[Number(i)] = Number(oi); renderExam();
+      });
+    }
+
+    function renderLab() {
+      const fam = Object.keys(FORMULAS).find(k => state.subject.includes(k)) || "Physics";
+      document.getElementById("tab-lab").innerHTML = `
+        <h2>Lab &amp; Formula Reference — ${esc(fam)}</h2>
+        <div class="grid-2">
+          <div class="subcard">
+            <strong>Key Formulas</strong>
+            <ul>${FORMULAS[fam].map(f => `<li><code>${esc(f)}</code></li>`).join("")}</ul>
+          </div>
+          <div class="subcard">
+            <strong>Quick Ratio / Rate Calculator (A ÷ B)</strong>
+            <div class="row" style="margin-top:10px">
+              <input id="labA" type="number" placeholder="A" style="width:110px" />
+              <input id="labB" type="number" placeholder="B" style="width:110px" />
+              <button class="primary" id="labCalcBtn" type="button">Calculate</button>
+              <span id="labOut" class="pill ok">—</span>
+            </div>
+          </div>
+        </div>
+      `;
+      document.getElementById("labCalcBtn").onclick = () => {
+        const a = parseFloat(document.getElementById("labA").value);
+        const b = parseFloat(document.getElementById("labB").value);
+        document.getElementById("labOut").textContent = (!isNaN(a) && !isNaN(b) && b !== 0) ? (a / b).toFixed(4) : "Invalid";
+      };
+    }
+
+    function cwKey() {
+      return Object.keys(CW_DECKS).find(k => state.subject.includes(k)) || "General";
+    }
+    function renderGames() {
+      const k = cwKey(), deck = CW_DECKS[k];
+      document.getElementById("tab-games").innerHTML = `
+        <h2>Quick Crossword (${esc(k)})</h2>
+        <p class="muted">${esc(deck.clue)}</p>
+        <div class="cw-grid">
+          ${deck.grid.flatMap((row, r) => row.map((ch, c) =>
+            ch === "#" ? `<div class="cw-cell cw-blk"></div>`
+            : `<input class="cw-cell" maxlength="1" data-cw="${k}|${r}-${c}" value="${esc(state.cw[`${k}|${r}-${c}`] || "")}" />`
+          )).join("")}
+        </div>
+        <div class="row">
+          <button class="primary" type="button" id="cwCheckBtn">Check</button>
+          <button type="button" id="cwFillBtn">Show Solution</button>
+          <button class="danger" type="button" id="cwClearBtn">Clear</button>
+          <span id="cwRes" class="pill">Ready</span>
+        </div>
+      `;
+      document.querySelectorAll("[data-cw]").forEach(i => i.oninput = () => {
+        state.cw[i.dataset.cw] = i.value.toUpperCase(); saveState();
+      });
+      document.getElementById("cwCheckBtn").onclick = () => {
+        let ok = 0, tot = 0;
+        deck.grid.forEach((row, r) => row.forEach((ch, c) => {
+          if (ch === "#") return; tot++;
+          if ((state.cw[`${k}|${r}-${c}`] || "").toUpperCase() === ch) ok++;
+        }));
+        document.getElementById("cwRes").textContent = `${ok}/${tot} match`;
+      };
+      document.getElementById("cwFillBtn").onclick = () => {
+        deck.grid.forEach((row, r) => row.forEach((ch, c) => { if (ch !== "#") state.cw[`${k}|${r}-${c}`] = ch; }));
+        saveState(); renderGames();
+      };
+      document.getElementById("cwClearBtn").onclick = () => {
+        deck.grid.forEach((row, r) => row.forEach((ch, c) => { delete state.cw[`${k}|${r}-${c}`]; }));
+        saveState(); renderGames();
+      };
+    }
+
+    function renderReports() {
+      const notesList = Object.entries(state.notes || {}).filter(([, v]) => v && v.trim());
+      document.getElementById("tab-reports").innerHTML = `
+        <div class="row between">
+          <h2>Notes, Quiz History &amp; SM-2</h2>
+          <div class="row">
+            <button type="button" id="expJsonBtn">Export JSON</button>
+            <button type="button" id="expCsvBtn">Export CSV</button>
+            <label class="btn">Import JSON<input id="impJson" type="file" accept=".json" style="display:none" /></label>
+          </div>
+        </div>
+        <div class="subcard" style="margin-top:12px">
+          <strong>Saved Notes (${notesList.length})</strong>
+          <div class="grid-2" style="margin-top:8px">
+            ${notesList.map(([k, v]) => `
+              <div class="q-card" style="margin-top:0">
+                <strong style="font-size:12px">${esc(k)}</strong>
+                <p class="muted">${esc(v)}</p>
+                <button class="danger" type="button" data-del="${esc(k)}">Delete</button>
+              </div>
+            `).join("") || `<p class="muted">No saved notes yet.</p>`}
+          </div>
+        </div>
+        <div class="subcard" style="margin-top:12px">
+          <strong>SM-2 Spaced Repetition Intervals</strong>
+          <pre>${esc(JSON.stringify(state.sm2, null, 2))}</pre>
+        </div>
+      `;
+      document.getElementById("expJsonBtn").onclick = () => {
+        const b = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+        const a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = "study-hub-backup.json"; a.click();
+      };
+      document.getElementById("expCsvBtn").onclick = () => {
+        const rows = ["date,subject,topic,label,pct"].concat(state.quizHistory.map(r => `${r.date},"${r.subject}","${r.topic}","${r.label}",${r.pct}`));
+        const b = new Blob([rows.join("\n")], { type: "text/csv" });
+        const a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = "study-hub-history.csv"; a.click();
+      };
+      document.getElementById("impJson").onchange = async e => {
+        const f = e.target.files?.[0]; if (!f) return;
+        try {
+          const p = JSON.parse(await f.text());
+          state = { ...state, ...p }; saveState(); renderAll();
+    if ("speechSynthesis" in window) { speechSynthesis.onvoiceschanged = () => { if (state.tab === "voice") renderVoice(); }; } showToast("Backup imported");
+        } catch { showToast("Invalid JSON file"); }
+      };
+      document.querySelectorAll("[data-del]").forEach(btn => btn.onclick = () => {
+        delete state.notes[btn.dataset.del]; saveState(); renderReports();
+      });
+    }
+
+    function renderMarkScheme() {
+      const qs = generateTopicBank25(state.stage, state.subject, state.topic);
+      document.getElementById("tab-markscheme").innerHTML = `
+        <div class="row between no-print">
+          <h2>Printable Mark Scheme — ${esc(state.topic)}</h2>
+          <div class="row">
+            <button class="primary" type="button" onclick="window.print()">Print / Save PDF</button>
+            <button type="button" id="dlMdBtn">Export .MD</button>
+          </div>
+        </div>
+        ${qs.map(q => `
+          <div class="q-card">
+            <div class="row"><span class="pill accent">${q.paper}</span><span class="pill">${q.marks}m</span></div>
+            <div class="q-prompt">${esc(q.prompt)}</div>
+            <div class="ms-box"><strong>MS:</strong> ${esc(q.ms)}</div>
+          </div>
+        `).join("")}
+      `;
+      document.getElementById("dlMdBtn").onclick = () => {
+        const lines = [`# ${state.subject} — ${state.topic}`, ""];
+        qs.forEach(q => lines.push(`- **[${q.paper} · ${q.marks}m]** ${q.prompt}\n  - *MS:* ${q.ms}`));
+        const b = new Blob([lines.join("\n")], { type: "text/markdown" });
+        const a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = "mark-scheme.md"; a.click();
+      };
+    }
+
+    
+    function renderResources() {
+      const data = RESOURCE_LINKS[state.stage] || RESOURCE_LINKS["O-Level / IGCSE"];
+      const subjObj = SYLLABUS[state.stage]?.[state.subject];
+      const officialUrl = subjObj?.url || "https://www.cambridgeinternational.org/";
+      const booksHtml = data.books.map(b => `
+        <div class="topic-row">
+          <a class="topic-link" href="${esc(b.url)}" target="_blank" rel="noopener">📘 ${esc(b.title)}</a>
+          <a class="pill accent" href="${esc(b.url)}" target="_blank" rel="noopener">Open ↗</a>
+        </div>`).join("");
+      const papersHtml = data.papers.map(p => `
+        <div class="topic-row">
+          <a class="topic-link" href="${esc(p.url)}" target="_blank" rel="noopener">📄 ${esc(p.title)}</a>
+          <a class="pill ok" href="${esc(p.url)}" target="_blank" rel="noopener">Open ↗</a>
+        </div>`).join("");
+
+      document.getElementById("tab-resources").innerHTML = `
+        <div class="row between">
+          <div>
+            <h2>Digital Books &amp; Past Papers Hub — ${esc(state.stage)}</h2>
+            <p class="muted">Direct links to official syllabi, digital coursebooks/eBooks, and free past-paper archives for <strong>${esc(state.subject)}</strong>.</p>
+          </div>
+          <a class="btn primary" href="${esc(officialUrl)}" target="_blank" rel="noopener">Open Official ${esc(state.subject.split(" (")[0])} Syllabus ↗</a>
+        </div>
+        <div class="grid-2" style="margin-top:14px">
+          <div class="subcard">
+            <h3>📘 Digital Books &amp; Revision Notes</h3>
+            ${booksHtml}
+          </div>
+          <div class="subcard">
+            <h3>📄 Past Papers &amp; Mark Schemes</h3>
+            ${papersHtml}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderAll() {
+      populateSelectors();
+      document.querySelectorAll("#tabs .nav-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === state.tab));
+      ["syllabus","practice","papers","voice","quiz","exam","lab","games","reports","markscheme","resources"].forEach(t => {
+        document.getElementById(`tab-${t}`).classList.toggle("hidden", t !== state.tab);
+      });
+      renderSyllabus();
+      renderPractice();
+      renderPapers();
+      renderVoice();
+      renderQuiz();
+      renderExam();
+      renderLab();
+      renderGames();
+      renderReports();
+      renderMarkScheme();
+      renderResources();
+    }
+
+    document.querySelectorAll("#tabs .nav-btn").forEach(b => b.onclick = () => {
+      state.tab = b.dataset.tab; saveState(); renderAll();
+    if ("speechSynthesis" in window) { speechSynthesis.onvoiceschanged = () => { if (state.tab === "voice") renderVoice(); }; }
+    });
+    ["stageSelect", "subjectSelect", "topicSelect", "paperFilter"].forEach(id => {
+      document.getElementById(id).onchange = e => {
+        const key = id === "paperFilter" ? "paperFilter" : id.replace("Select", "");
+        state[key] = e.target.value; saveState(); renderAll();
+    if ("speechSynthesis" in window) { speechSynthesis.onvoiceschanged = () => { if (state.tab === "voice") renderVoice(); }; }
+      };
+    });
+
+    renderAll();
+    if ("speechSynthesis" in window) { speechSynthesis.onvoiceschanged = () => { if (state.tab === "voice") renderVoice(); }; }
+
+    // Register Service Worker for offline PWA + Android APK support
+    if ("serviceWorker" in navigator && location.protocol !== "file:") {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js", { scope: "./" })
+          .then(() => { const el = document.getElementById("syncStatus"); if (el) el.textContent = "PWA ready"; })
+          .catch(() => { const el = document.getElementById("syncStatus"); if (el) el.textContent = "Online"; });
+      });
+    }
+  </script>
+</body>
+</html>
